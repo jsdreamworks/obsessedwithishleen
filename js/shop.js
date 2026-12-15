@@ -12,7 +12,7 @@
      5. Shows a friendly message if something can't be loaded
 
    Tip: you can link straight to one category, for example in your
-   Instagram bio: https://ishleenkaur.com/shop.html#lips
+   Instagram bio: https://ishleenkaur.com/shop#lips
    ===================================================================== */
 
 (function () {
@@ -95,7 +95,7 @@
         return Number(b.featured) - Number(a.featured);
       });
 
-      // Start on the category in the web address (e.g. shop.html#lips), or "all"
+      // Start on the category in the web address (e.g. /shop#lips), or "all"
       const fromAddress = window.location.hash.replace("#", "").toLowerCase();
       applyFilter(CATEGORIES.indexOf(fromAddress) !== -1 ? fromAddress : "all", false);
     })
@@ -180,7 +180,7 @@
     });
   });
 
-  // If someone follows a link like shop.html#lips while already on this page
+  // If someone follows a link like /shop#lips while already on this page
   window.addEventListener("hashchange", function () {
     const category = window.location.hash.replace("#", "").toLowerCase();
     if (allProducts.length) {

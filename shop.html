@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Page title and description: shown in Google results and browser tabs -->
+  <title>Shop My Favorites | Obsessed with Ishleen</title>
+  <meta name="description" content="Shop Ishleen Kaur's favourite lip combos, beginner makeup, skincare and hair care products, all tried and loved.">
+  <link rel="canonical" href="https://ishleenkaur.com/shop.html">
+
+  <!-- Open Graph and Twitter: how the link looks when shared on social media -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Obsessed with Ishleen">
+  <meta property="og:title" content="Shop my favorites | Obsessed with Ishleen">
+  <meta property="og:description" content="Shop Ishleen Kaur's favourite lip combos, beginner makeup, skincare and hair care products, all tried and loved.">
+  <meta property="og:url" content="https://ishleenkaur.com/shop.html">
+  <meta property="og:image" content="https://ishleenkaur.com/assets/images/og-image.jpg">
+  <meta property="og:image:alt" content="Obsessed with Ishleen: Look good. Feel good. Live better.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shop my favorites | Obsessed with Ishleen">
+  <meta name="twitter:description" content="Shop Ishleen Kaur's favourite lip combos, beginner makeup, skincare and hair care products, all tried and loved.">
+  <meta name="twitter:image" content="https://ishleenkaur.com/assets/images/og-image.jpg">
+
+  <!-- Favicon (the little icon in the browser tab) -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#F5EBDD">
+
+  <!-- Fonts: Playfair Display (headings) and Montserrat (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-needs-settings>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER (same on every page) =====================
+       If you add or rename a page, update this menu on EVERY page.
+       marks the page you are on. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Obsessed with <em>Ishleen</em></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html" aria-current="page">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="nav-cta" href="work-with-me.html">Work with me</a></li>
+        </ul>
+        <div class="nav-social">
+          <ul class="social-links">
+            <li><a href="https://www.instagram.com/obsessedwithishleen" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#instagram"></use></svg></a></li>
+            <li><a href="https://www.tiktok.com/@obsessedwithishleen" target="_blank" rel="noopener" aria-label="TikTok (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tiktok"></use></svg></a></li>
+            <li><a href="https://www.youtube.com/@obsessedwithishleen" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#youtube"></use></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== PAGE TITLE + DISCLOSURE =====================
+         The disclosure must stay near the top of the page so shoppers see it
+         before any product links. The Amazon sentence is required word for word. -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Shop</span>
+        <h1>Shop my favorites</h1>
+        <p class="lead">The lip combos, makeup, skincare and hair products I actually use and love.</p>
+
+        <div class="disclosure" role="note" aria-label="Affiliate disclosure">
+          <p>I earn a commission from some links on this page, at no extra cost to you.</p>
+          <p>As an Amazon Associate I earn from qualifying purchases.</p>
+        </div>
+
+        <!-- Storefront buttons: filled in from data/settings.json by js/shop.js -->
+        <div id="storefronts" class="btn-group storefronts"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCTS =====================
+         Products come from data/products.json. Do not add products here. -->
+    <section class="section section--flush-top" aria-labelledby="products-heading">
+      <div class="container">
+        <h2 id="products-heading" class="visually-hidden">Products</h2>
+
+        <!-- Category filters. data-category must match the "category" words in products.json -->
+        <div class="filters" role="group" aria-label="Filter products by category">
+          <button class="filter-btn" type="button" data-category="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-category="lips" aria-pressed="false">Lips</button>
+          <button class="filter-btn" type="button" data-category="makeup" aria-pressed="false">Makeup</button>
+          <button class="filter-btn" type="button" data-category="skincare" aria-pressed="false">Skincare</button>
+          <button class="filter-btn" type="button" data-category="hair" aria-pressed="false">Hair</button>
+        </div>
+
+        <p id="result-count" class="visually-hidden" aria-live="polite"></p>
+
+        <div id="product-grid" class="product-grid">
+          <!-- Shown until the products load -->
+          <div class="status-message"><p>Loading my favourites…</p></div>
+        </div>
+
+        <!-- Shown only if JavaScript is turned off -->
+        <noscript>
+          <div class="status-message"><p>Please turn on JavaScript to see my product picks.</p></div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER (same on every page) ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Obsessed with Ishleen</p>
+      <p class="footer-tagline">Look good. Feel good. Live better.</p>
+
+      <ul class="social-links">
+        <li><a href="https://www.instagram.com/obsessedwithishleen" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#instagram"></use></svg></a></li>
+        <li><a href="https://www.tiktok.com/@obsessedwithishleen" target="_blank" rel="noopener" aria-label="TikTok (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#tiktok"></use></svg></a></li>
+        <li><a href="https://www.youtube.com/@obsessedwithishleen" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="assets/images/icons.svg#youtube"></use></svg></a></li>
+      </ul>
+
+      <ul class="footer-emails">
+        <li>Brand collaborations: <a href="mailto:collabs@ishleenkaur.com">collabs@ishleenkaur.com</a></li>
+        <li>PR: <a href="mailto:pr@ishleenkaur.com">pr@ishleenkaur.com</a></li>
+      </ul>
+
+      <p class="footer-disclosure">Some links on this site are affiliate links, so I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Gifted and paid content is always clearly disclosed.</p>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Ishleen Kaur. All rights reserved.</p>
+        <p>Ontario, Canada</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>

@@ -2,16 +2,6 @@
   "_help": "This file lists the products on the Shop page. Each product sits between { and }. Products are separated by commas. See README.md for step-by-step instructions. category must be one of: lips, makeup, skincare, hair. Set featured to true to show a product first with a 'Favourite' badge. The 4 products below are SAMPLES: delete them once you add your own.",
   "products": [
     {
-      "name": "SAMPLE: Velvet Lip Liner in Rosewood",
-      "brand": "Sample Brand",
-      "category": "lips",
-      "image": "assets/images/product-sample-1.jpg",
-      "link": "https://www.amazon.ca/",
-      "note": "The base of my go-to everyday lip combo. Creamy, long-lasting and perfect for overlining.",
-      "featured": true,
-      "sample": true
-    },
-    {
       "name": "SAMPLE: Skin Tint SPF 30",
       "brand": "Sample Brand",
       "category": "makeup",

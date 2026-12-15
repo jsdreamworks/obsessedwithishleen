@@ -4,7 +4,7 @@
   "storefronts": [
     {
       "label": "Amazon storefront",
-      "url": ""
+      "url": "error404"
     },
     {
       "label": "LTK storefront",
@@ -14,7 +14,7 @@
 
   "stats": {
     "_help": "Type numbers exactly as you want them shown, e.g. \"12.4K\" or \"1.2M\". lastUpdated is YEAR-MONTH-DAY.",
-    "lastUpdated": "2026-12-01",
+    "lastUpdated": "2026-12-15",
     "platforms": [
       {
         "platform": "Instagram",

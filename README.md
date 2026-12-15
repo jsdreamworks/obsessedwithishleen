@@ -36,7 +36,7 @@ You never need to touch any HTML to change products.
 
 ### The easy way: Product Studio (recommended)
 
-Go to **https://ishleenkaur.com/product-studio.html** on your phone or computer. Bookmark it, because it isn't linked anywhere on the site.
+Go to **https://ishleenkaur.com/product-studio** on your phone or computer. Bookmark it, because it isn't linked anywhere on the site.
 
 There you can add, edit, reorder and delete products, upload product photos, and remove the sample products, all with buttons.
 Every change saves to `data/products.json` on GitHub straight away, and the live Shop page updates in about a minute.
@@ -137,10 +137,10 @@ Copy everything in `products.json` into [jsonlint.com](https://jsonlint.com) and
 
 You can link straight to a category, for example in your Instagram bio:
 
-- `https://ishleenkaur.com/shop.html#lips`
-- `https://ishleenkaur.com/shop.html#makeup`
-- `https://ishleenkaur.com/shop.html#skincare`
-- `https://ishleenkaur.com/shop.html#hair`
+- `https://ishleenkaur.com/shop#lips`
+- `https://ishleenkaur.com/shop#makeup`
+- `https://ishleenkaur.com/shop#skincare`
+- `https://ishleenkaur.com/shop#hair`
 
 ---
 
@@ -285,10 +285,10 @@ This stops anyone else from pointing ishleenkaur.com at their own GitHub site.
 The Shop and Work with me pages load their data with JavaScript, so opening the HTML file directly (double-clicking it) shows a loading error. Run a tiny local server instead. In a terminal, inside this folder:
 
 ```bash
-python3 -m http.server 8000
+npx serve .
 ```
 
-Then open <http://localhost:8000> in your browser.
+Then open the address it prints (usually <http://localhost:3000>). This needs Node.js installed. Like GitHub Pages, it understands addresses without `.html`, such as `/shop`.
 
 ---
 
@@ -302,7 +302,11 @@ These are in the HTML files. Edit them on GitHub with the pencil icon, change on
 - **Planner features list:** `planner.html`.
 - **Colours and fonts:** the top of `css/style.css`, section 1. Every colour is a variable (for example `--color-accent: #F4C2C2;`). Change it once and it updates everywhere.
 - **Menu and footer:** these are copied in every page (`index.html`, `shop.html`, `work-with-me.html`, `about.html`, `contact.html`, `planner.html`, `404.html`). If you change one, change them all.
-- **New pages:** add them to the menu on every page and to `sitemap.xml`.
+- **New pages:** add them to the menu on every page and to `sitemap.xml`. Link to them **without** `.html`: a file called `faq.html` is linked as `href="faq"` and lives at `ishleenkaur.com/faq`.
+
+### Page addresses (no .html)
+
+Every link on the site leaves off `.html`, so the addresses are short and clean: `ishleenkaur.com/shop`, `/work-with-me`, `/about`, `/contact`, `/planner`. GitHub Pages finds the matching `.html` file automatically. Old addresses with `.html` still work, so nothing breaks if someone shares one.
 
 ### Connect the email sign-up forms
 

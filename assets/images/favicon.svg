@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Placeholder favicon: blush circle with a serif "I". Replace with your logo mark later. -->
+  <circle cx="32" cy="32" r="32" fill="#F4C2C2"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#2B2420">I</text>
+</svg>

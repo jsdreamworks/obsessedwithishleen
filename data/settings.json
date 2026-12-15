@@ -1,0 +1,44 @@
+{
+  "_help": "Site settings you can edit without touching any HTML. See README.md for instructions. Leave a storefront url as \"\" (empty) and its button shows 'coming soon' instead of a broken link.",
+
+  "storefronts": [
+    {
+      "label": "Amazon storefront",
+      "url": ""
+    },
+    {
+      "label": "LTK storefront",
+      "url": ""
+    }
+  ],
+
+  "stats": {
+    "_help": "Type numbers exactly as you want them shown, e.g. \"12.4K\" or \"1.2M\". lastUpdated is YEAR-MONTH-DAY.",
+    "lastUpdated": "2026-12-01",
+    "platforms": [
+      {
+        "platform": "Instagram",
+        "icon": "instagram",
+        "followers": "00K",
+        "views": "00K",
+        "viewsLabel": "Monthly views"
+      },
+      {
+        "platform": "TikTok",
+        "icon": "tiktok",
+        "followers": "00K",
+        "views": "00K",
+        "viewsLabel": "Monthly views"
+      },
+      {
+        "platform": "YouTube",
+        "icon": "youtube",
+        "followers": "00K",
+        "views": "00K",
+        "viewsLabel": "Monthly views"
+      }
+    ]
+  },
+
+  "brandsFeatured": []
+}

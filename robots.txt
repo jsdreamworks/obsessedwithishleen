@@ -1,0 +1,5 @@
+# Allows search engines to read the whole site
+User-agent: *
+Allow: /
+
+Sitemap: https://ishleenkaur.com/sitemap.xml

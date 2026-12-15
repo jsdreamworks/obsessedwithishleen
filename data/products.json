@@ -30,16 +30,6 @@
       "note": "Doesn't strip my skin. I use it morning and night.",
       "featured": false,
       "sample": true
-    },
-    {
-      "name": "SAMPLE: Leave-In Curl Cream",
-      "brand": "Sample Brand",
-      "category": "hair",
-      "image": "assets/images/product-sample-4.jpg",
-      "link": "https://www.amazon.ca/",
-      "note": "My wash day must-have for soft, defined hair without crunch.",
-      "featured": false,
-      "sample": true
     }
   ]
 }

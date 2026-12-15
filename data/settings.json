@@ -19,22 +19,22 @@
       {
         "platform": "Instagram",
         "icon": "instagram",
-        "followers": "00K",
-        "views": "00K",
+        "followers": "6",
+        "views": "2.7K",
         "viewsLabel": "Monthly views"
       },
       {
         "platform": "TikTok",
         "icon": "tiktok",
-        "followers": "00K",
-        "views": "00K",
+        "followers": "10",
+        "views": "3.7K",
         "viewsLabel": "Monthly views"
       },
       {
         "platform": "YouTube",
         "icon": "youtube",
-        "followers": "00K",
-        "views": "00K",
+        "followers": "5",
+        "views": "12.3K",
         "viewsLabel": "Monthly views"
       }
     ]

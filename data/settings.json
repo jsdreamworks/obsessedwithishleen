@@ -11,7 +11,7 @@
       "url": ""
     }
   ],
-"brandsFeatured": ["Brand One", "Brand Two"]
+  "brandsFeatured": ["Brand One", "Brand Two"];
   "stats": {
     "_help": "Type numbers exactly as you want them shown, e.g. \"12.4K\" or \"1.2M\". lastUpdated is YEAR-MONTH-DAY.",
     "lastUpdated": "2026-12-15",

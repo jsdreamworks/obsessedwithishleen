@@ -34,6 +34,33 @@ GitHub Pages hosts it for free, and any change you save on GitHub goes live with
 All products on the Shop page come from one file: **`data/products.json`**.
 You never need to touch any HTML to change products.
 
+### The easy way: Product Studio (recommended)
+
+Go to **https://ishleenkaur.com/product-studio.html** on your phone or computer. Bookmark it, because it isn't linked anywhere on the site.
+
+There you can add, edit, reorder and delete products, upload product photos, and remove the sample products, all with buttons.
+Every change saves to `data/products.json` on GitHub straight away, and the live Shop page updates in about a minute.
+It always writes a clean, valid file and fixes small mistakes for you: it adds a missing `https://`, tidies spaces and fixes category spellings, so the Shop page can't break.
+Photos you upload are shrunk to 800 px and saved in `assets/images/products/`.
+
+**First time only:** the studio needs a GitHub access key so it's allowed to save:
+
+1. On GitHub, go to **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token** (direct link: <https://github.com/settings/personal-access-tokens/new>).
+2. **Token name:** `Product Studio`. **Expiration:** up to 1 year (set a reminder to make a new one).
+3. **Resource owner:** the account that owns this repository.
+4. **Repository access:** *Only select repositories* → `obsessedwithishleen`.
+5. **Permissions** → **Repository permissions** → **Contents** → **Read and write**. Leave everything else as it is.
+6. Click **Generate token**, copy it, paste it into the studio and tap **Connect**. Tick *Remember on this device* so you only do this once per phone or computer.
+
+About safety:
+
+- The studio page itself isn't secret: anyone who guesses the address can open it, and search engines are asked not to list it. But nobody can change anything without your access key.
+- The key is stored only in your own browser, never in the repository. Don't paste it into any file on GitHub, and don't share it.
+- Tap **Disconnect** to remove the key from a device. If a device is lost or you think the key leaked, delete the token on the same GitHub page and make a new one.
+- The studio saves to the `main` branch by default. If your site publishes from a different branch, change it under *Advanced* when you connect.
+
+If you'd rather edit the file by hand, follow the steps below.
+
 ### What a product looks like
 
 ```json
@@ -308,6 +335,8 @@ js/main.js          Menu, sign-up forms, stats (shared by every page)
 js/shop.js          Builds the Shop page
 data/products.json  YOUR PRODUCTS
 data/settings.json  YOUR STATS, STOREFRONT LINKS AND BRANDS
+product-studio.html Private page for managing products (not linked anywhere)
+js/studio.js        Makes the Product Studio work
 assets/images/      All images and icons
 CNAME               Tells GitHub Pages to use ishleenkaur.com
 robots.txt          Tells search engines they can read the site

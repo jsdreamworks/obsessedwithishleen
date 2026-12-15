@@ -10,16 +10,6 @@
       "note": "Light coverage that still looks like skin. Great first base product for beginners.",
       "featured": false,
       "sample": true
-    },
-    {
-      "name": "SAMPLE: Gentle Hydrating Cleanser",
-      "brand": "Sample Brand",
-      "category": "skincare",
-      "image": "assets/images/product-sample-3.jpg",
-      "link": "https://www.amazon.ca/",
-      "note": "Doesn't strip my skin. I use it morning and night.",
-      "featured": false,
-      "sample": true
     }
   ]
 }

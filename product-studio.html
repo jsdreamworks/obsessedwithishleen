@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- PRIVATE PAGE: Product Studio
+       This page is not linked from anywhere on the site, and "noindex" asks search
+       engines not to list it. It is NOT secret: anyone who guesses the address can open
+       it. But nobody can save anything without your GitHub access key, which is never
+       stored in this repository. It only lives in your own browser. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Product Studio | Obsessed with Ishleen</title>
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#F5EBDD">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Styles used only on this page -->
+  <style>
+    .studio { padding: 2rem 0 4rem; }
+    .studio h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+    .panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+    .field-row { display: grid; gap: 0.35rem; margin-bottom: 1rem; }
+    .field-row label { font-size: 0.85rem; font-weight: 600; }
+    .field-help { font-size: 0.8rem; color: var(--color-text-soft); margin: 0; }
+    .input--box { border-radius: 14px; }
+    textarea.input { min-height: 96px; resize: vertical; line-height: 1.5; }
+    select.input { appearance: auto; }
+    .check-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; font-weight: 500; }
+    .check-row input { width: 22px; height: 22px; accent-color: var(--color-text); }
+    details summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .steps { font-size: 0.9rem; padding-left: 1.2rem; }
+    .steps li { margin-bottom: 0.35rem; }
+
+    /* Status line: "Saving…", "Saved", errors */
+    .status {
+      position: sticky; top: 0; z-index: 50;
+      padding: 0.75rem 1rem; border-radius: 12px; margin-bottom: 1rem;
+      font-weight: 600; font-size: 0.9rem;
+      background: var(--color-accent-soft); border: 1px solid var(--color-accent);
+    }
+    .status:empty { display: none; }
+    .status.is-ok { background: #E4F1E4; border-color: #9CC79C; color: #1E4620; }
+    .status.is-error { background: #FBE3E1; border-color: #D98C86; color: #7A1F18; }
+
+    .connected-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
+    .toolbar { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+    .toolbar .btn { width: 100%; }
+    .btn--small { min-height: 44px; padding: 0.5rem 1rem; font-size: 0.85rem; }
+    .btn--danger { border-color: #9B2C22; color: #9B2C22; background: transparent; }
+    .btn--danger:hover { background: #9B2C22; color: #FFF; }
+
+    /* Product list */
+    .studio-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+    .studio-item {
+      display: grid; grid-template-columns: 72px 1fr; gap: 0.9rem; align-items: start;
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius); padding: 0.9rem;
+    }
+    .studio-item img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; background: var(--color-accent-soft); }
+    .studio-item h3 { font-size: 1.02rem; margin: 0.15rem 0 0.25rem; word-break: break-word; }
+    .studio-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.75rem; }
+    .chip { padding: 0.1rem 0.6rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-bg); font-weight: 600; text-transform: capitalize; }
+    .chip--gold { background: var(--color-gold-text); border-color: var(--color-gold-text); color: #FFF; }
+    .chip--warn { background: #FBE3E1; border-color: #D98C86; color: #7A1F18; }
+    .studio-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .studio-actions .btn { flex: 1 1 auto; }
+    .icon-btn { min-width: 44px; padding: 0.5rem 0.75rem; }
+
+    /* Edit / add form (pop-up) */
+    dialog.editor {
+      width: min(640px, 100vw - 1.5rem); max-height: calc(100vh - 1.5rem);
+      border: 0; border-radius: var(--radius); padding: 0;
+      background: var(--color-bg); color: var(--color-text); box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    dialog.editor::backdrop { background: rgba(43, 36, 32, 0.55); }
+    .editor form { padding: 1.25rem; }
+    .editor-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .editor-header h2 { font-size: 1.5rem; margin: 0; }
+    .image-row { display: grid; grid-template-columns: 88px 1fr; gap: 0.9rem; align-items: center; }
+    .image-row img { width: 88px; height: 88px; object-fit: cover; border-radius: 12px; background: var(--color-accent-soft); }
+    .upload-btn { position: relative; overflow: hidden; }
+    .upload-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .form-error { color: #9B2C22; font-weight: 600; font-size: 0.88rem; }
+    .form-error:empty { display: none; }
+    .editor-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+    .empty { text-align: center; padding: 2rem 1rem; border: 1px dashed var(--color-border); border-radius: var(--radius); }
+
+    @media (min-width: 600px) {
+      .toolbar { grid-template-columns: auto 1fr 180px; align-items: center; }
+      .toolbar .btn { width: auto; }
+      .studio-item { grid-template-columns: 72px 1fr auto; align-items: center; }
+      .studio-actions { grid-column: auto; flex-wrap: nowrap; }
+      .studio-actions .btn { flex: 0 0 auto; }
+      .editor-actions { flex-direction: row-reverse; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main id="main" class="studio">
+    <div class="container container--narrow">
+
+      <span class="eyebrow">Private</span>
+      <h1>Product Studio</h1>
+      <p class="lead">Add, edit, reorder and remove the products on your Shop page. Every change saves straight to <code>data/products.json</code> and shows on the live site in about a minute.</p>
+
+      <!-- Messages: "Saving…", "Saved", errors -->
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <!-- ========== STEP 1: CONNECT (shown until connected) ========== -->
+      <section id="connect-panel" class="panel" aria-labelledby="connect-heading">
+        <h2 id="connect-heading" style="font-size:1.4rem;">Connect to GitHub</h2>
+        <p>To save changes, this page needs a GitHub <strong>access key</strong> (a "fine-grained personal access token") that can edit this website's files.</p>
+
+        <details>
+          <summary>How to get an access key (one time, about 2 minutes)</summary>
+          <ol class="steps">
+            <li>Sign in to GitHub and open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
+            <li><strong>Token name:</strong> Product Studio. <strong>Expiration:</strong> pick up to 1 year.</li>
+            <li><strong>Resource owner:</strong> the account that owns the website repository.</li>
+            <li><strong>Repository access:</strong> "Only select repositories" → choose <strong>obsessedwithishleen</strong>.</li>
+            <li><strong>Permissions</strong> → Repository permissions → <strong>Contents: Read and write</strong>. Nothing else.</li>
+            <li>Click <strong>Generate token</strong>, copy it (it starts with <code>github_pat_</code>) and paste it below.</li>
+          </ol>
+          <p class="field-help">Treat the key like a password. Never paste it into a file in the repository. If you lose a device or think the key leaked, delete it on that same GitHub page and make a new one.</p>
+        </details>
+
+        <form id="connect-form" novalidate>
+          <div class="field-row">
+            <label for="token">Access key</label>
+            <input class="input" id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="remember" checked>
+            Remember on this device
+          </label>
+
+          <details>
+            <summary>Advanced: repository and branch</summary>
+            <div class="field-row">
+              <label for="repo">Repository (owner/name)</label>
+              <input class="input" id="repo" type="text" value="jsdreamworks/obsessedwithishleen" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field-row">
+              <label for="branch">Branch the live site is published from</label>
+              <input class="input" id="branch" type="text" value="main" autocomplete="off" spellcheck="false">
+              <p class="field-help">Usually <code>main</code>. It must match Settings → Pages on GitHub.</p>
+            </div>
+          </details>
+
+          <button class="btn btn--primary" type="submit" style="width:100%;">Connect</button>
+        </form>
+      </section>
+
+      <!-- ========== STEP 2: MANAGE PRODUCTS (shown once connected) ========== -->
+      <section id="manage-panel" hidden aria-labelledby="manage-heading">
+        <div class="panel connected-bar">
+          <span>Connected to <strong id="repo-label"></strong></span>
+          <button id="disconnect" class="btn btn--outline btn--small" type="button">Disconnect</button>
+        </div>
+
+        <h2 id="manage-heading" class="visually-hidden">Your products</h2>
+
+        <div class="toolbar">
+          <button id="add-btn" class="btn btn--primary" type="button">+ Add product</button>
+          <input id="search" class="input" type="search" placeholder="Search products…" aria-label="Search products">
+          <select id="category-filter" class="input" aria-label="Show category">
+            <option value="all">All categories</option>
+            <option value="lips">Lips</option>
+            <option value="makeup">Makeup</option>
+            <option value="skincare">Skincare</option>
+            <option value="hair">Hair</option>
+          </select>
+        </div>
+
+        <p id="count" class="field-help" style="margin-bottom:0.75rem;"></p>
+        <ul id="product-list" class="studio-list"></ul>
+
+        <div id="sample-box" class="panel mt-lg" hidden>
+          <p><strong>Sample products:</strong> the products marked "Sample" only show the layout. Remove them once your real products are in.</p>
+          <button id="remove-samples" class="btn btn--danger btn--small" type="button">Remove all sample products</button>
+        </div>
+
+        <p class="field-help mt-lg">Products marked <span class="chip chip--gold">Favourite</span> always show first on the Shop page. Use ↑ and ↓ to set the order of the rest.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========== ADD / EDIT POP-UP ========== -->
+  <dialog id="editor" class="editor" aria-labelledby="editor-title">
+    <form id="product-form" method="dialog" novalidate>
+      <div class="editor-header">
+        <h2 id="editor-title">Add product</h2>
+        <button class="btn btn--outline btn--small icon-btn" type="button" data-close aria-label="Close">✕</button>
+      </div>
+
+      <div class="field-row">
+        <label for="f-name">Product name *</label>
+        <input class="input input--box" id="f-name" type="text" required maxlength="120">
+      </div>
+
+      <div class="field-row">
+        <label for="f-brand">Brand</label>
+        <input class="input input--box" id="f-brand" type="text" maxlength="80">
+      </div>
+
+      <div class="field-row">
+        <label for="f-category">Category *</label>
+        <select class="input input--box" id="f-category" required>
+          <option value="lips">Lips</option>
+          <option value="makeup">Makeup</option>
+          <option value="skincare">Skincare</option>
+          <option value="hair">Hair</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="f-link">Affiliate link *</label>
+        <input class="input input--box" id="f-link" type="url" inputmode="url" placeholder="https://amzn.to/…" required>
+      </div>
+
+      <div class="field-row">
+        <label for="f-note">Short note</label>
+        <textarea class="input input--box" id="f-note" maxlength="300" placeholder="Why you love it, in a sentence or two."></textarea>
+      </div>
+
+      <div class="field-row">
+        <span style="font-size:0.85rem;font-weight:600;">Photo</span>
+        <div class="image-row">
+          <img id="f-preview" src="" alt="" width="88" height="88">
+          <div>
+            <span class="btn btn--outline btn--small upload-btn">
+              Upload photo
+              <input id="f-file" type="file" accept="image/*" aria-label="Upload a product photo">
+            </span>
+            <p class="field-help" style="margin-top:0.4rem;">Square photos look best. It's resized automatically.</p>
+          </div>
+        </div>
+        <label for="f-image" style="margin-top:0.5rem;">…or image address</label>
+        <input class="input input--box" id="f-image" type="text" spellcheck="false" placeholder="assets/images/products/my-photo.jpg">
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="f-featured">
+        Favourite (show first, with a badge)
+      </label>
+
+      <p id="form-error" class="form-error" role="alert"></p>
+
+      <div class="editor-actions">
+        <button class="btn btn--primary" type="submit" id="save-btn">Save product</button>
+        <button class="btn btn--outline" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/studio.js" defer></script>
+</body>
+</html>

@@ -18,11 +18,14 @@
 (function () {
   "use strict";
 
-  // The categories a product can have. The filter buttons in shop.html use these same words.
-  const CATEGORIES = ["lips", "makeup", "skincare", "hair"];
-
   const grid = document.getElementById("product-grid");
   const filterButtons = document.querySelectorAll(".filter-btn");
+
+  // The categories come from the filter buttons in shop.html
+  // (which the Site Studio keeps up to date), e.g. ["lips", "makeup", ...]
+  const CATEGORIES = Array.prototype.map.call(filterButtons, function (btn) {
+    return btn.dataset.category;
+  }).filter(function (c) { return c !== "all"; });
   const resultCount = document.getElementById("result-count");
   const escapeHTML = window.Site.escapeHTML;
 

@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- PRIVATE PAGE: Product Studio
+  <!-- PRIVATE PAGE: Site Studio (address: /product-studio)
        This page is not linked from anywhere on the site, and "noindex" asks search
        engines not to list it. It is NOT secret: anyone who guesses the address can open
        it. But nobody can save anything without your GitHub access key, which is never
        stored in this repository. It only lives in your own browser. -->
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Product Studio | Obsessed with Ishleen</title>
+  <title>Site Studio | Obsessed with Ishleen</title>
 
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5EBDD">
@@ -113,6 +113,44 @@
       .studio-actions .btn { flex: 0 0 auto; }
       .editor-actions { flex-direction: row-reverse; justify-content: flex-start; }
     }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.25rem 0 0.9rem; margin-bottom: 0.5rem; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex-shrink: 0; min-height: 44px; padding: 0.5rem 1.1rem; border: 1.5px solid var(--color-text); border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font: 600 0.85rem var(--font-body); cursor: pointer; }
+    .tab[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); }
+    .tab.is-dirty::after { content: " •"; color: #D9A441; }
+    .panel-title { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .save-btn { width: 100%; margin-top: 0.5rem; }
+
+    /* Editable rows (brands, videos, categories, storefronts) */
+    .row-list { list-style: none; padding: 0; margin: 0.75rem 0; display: grid; gap: 0.75rem; }
+    .edit-row { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 14px; padding: 0.9rem; }
+    .edit-row .field-row { margin-bottom: 0.6rem; }
+    .row-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; }
+    .row-inline { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: center; }
+    .stat-block { border-top: 1px solid var(--color-border); padding-top: 0.9rem; margin-top: 0.9rem; }
+    .stat-block h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .stat-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .video-row { display: grid; grid-template-columns: 74px 1fr; gap: 0.9rem; }
+    .video-row img { width: 74px; height: 132px; object-fit: cover; border-radius: 10px; background: var(--color-accent-soft); }
+
+    /* Photos */
+    .photo-grid { display: grid; gap: 0.9rem; margin: 0.9rem 0; }
+    .photo-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.9rem; display: grid; grid-template-columns: 96px 1fr; gap: 0.9rem; align-items: center; }
+    .photo-card img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; background: var(--color-accent-soft); }
+    .photo-card h3 { font-size: 1.05rem; margin: 0 0 0.2rem; }
+    .photo-card.is-changed { border-color: var(--color-gold); box-shadow: 0 0 0 2px var(--color-accent); }
+
+    /* Search & sharing */
+    .seo-page { margin-bottom: 1rem; }
+    .counter { font-size: 0.75rem; color: var(--color-text-soft); text-align: right; }
+    .counter.is-long { color: #9B2C22; font-weight: 600; }
+
+    @media (min-width: 600px) {
+      .save-btn { width: auto; }
+      .photo-grid { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -120,8 +158,8 @@
     <div class="container container--narrow">
 
       <span class="eyebrow">Private</span>
-      <h1>Product Studio</h1>
-      <p class="lead">Add, edit, reorder and remove the products on your Shop page. Every change saves straight to <code>data/products.json</code> and shows on the live site in about a minute.</p>
+      <h1>Site Studio</h1>
+      <p class="lead">Update your products, stats, videos, links and more. Every save goes straight to your website files on GitHub and shows on the live site in about a minute.</p>
 
       <!-- Messages: "Saving…", "Saved", errors -->
       <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -135,7 +173,7 @@
           <summary>How to get an access key (one time, about 2 minutes)</summary>
           <ol class="steps">
             <li>Sign in to GitHub and open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
-            <li><strong>Token name:</strong> Product Studio. <strong>Expiration:</strong> pick up to 1 year.</li>
+            <li><strong>Token name:</strong> Site Studio. <strong>Expiration:</strong> pick up to 1 year.</li>
             <li><strong>Resource owner:</strong> the account that owns the website repository.</li>
             <li><strong>Repository access:</strong> "Only select repositories" → choose <strong>obsessedwithishleen</strong>.</li>
             <li><strong>Permissions</strong> → Repository permissions → <strong>Contents: Read and write</strong>. Nothing else.</li>
@@ -172,8 +210,8 @@
         </form>
       </section>
 
-      <!-- ========== STEP 2: MANAGE PRODUCTS (shown once connected) ========== -->
-      <section id="manage-panel" hidden aria-labelledby="manage-heading">
+      <!-- ========== STEP 2: EDIT THE SITE (shown once connected) ========== -->
+      <section id="manage-panel" hidden aria-label="Edit your site">
         <div class="panel connected-bar">
           <span>Connected to <strong id="repo-label"></strong></span>
           <button id="disconnect" class="btn btn--outline btn--small" type="button">Disconnect</button>
@@ -185,29 +223,183 @@
           <button id="check-live" class="btn btn--outline btn--small" type="button">Check live site</button>
         </div>
 
-        <h2 id="manage-heading" class="visually-hidden">Your products</h2>
+        <!-- Section tabs -->
+        <nav class="tabs" aria-label="Studio sections">
+          <button class="tab" type="button" data-tab="products" aria-pressed="true">Products</button>
+          <button class="tab" type="button" data-tab="stats" aria-pressed="false">Stats &amp; brands</button>
+          <button class="tab" type="button" data-tab="videos" aria-pressed="false">Videos</button>
+          <button class="tab" type="button" data-tab="shop" aria-pressed="false">Shop setup</button>
+          <button class="tab" type="button" data-tab="photos" aria-pressed="false">Photos</button>
+          <button class="tab" type="button" data-tab="announcement" aria-pressed="false">Announcement</button>
+          <button class="tab" type="button" data-tab="contact" aria-pressed="false">Contact &amp; social</button>
+          <button class="tab" type="button" data-tab="seo" aria-pressed="false">Search &amp; sharing</button>
+        </nav>
 
-        <div class="toolbar">
-          <button id="add-btn" class="btn btn--primary" type="button">+ Add product</button>
-          <input id="search" class="input" type="search" placeholder="Search products…" aria-label="Search products">
-          <select id="category-filter" class="input" aria-label="Show category">
-            <option value="all">All categories</option>
-            <option value="lips">Lips</option>
-            <option value="makeup">Makeup</option>
-            <option value="skincare">Skincare</option>
-            <option value="hair">Hair</option>
-          </select>
-        </div>
+        <!-- ===== PRODUCTS ===== -->
+        <section class="tab-panel" data-panel="products" aria-label="Products">
+          <div class="toolbar">
+            <button id="add-btn" class="btn btn--primary" type="button">+ Add product</button>
+            <input id="search" class="input" type="search" placeholder="Search products…" aria-label="Search products">
+            <select id="category-filter" class="input" aria-label="Show category"></select>
+          </div>
 
-        <p id="count" class="field-help" style="margin-bottom:0.75rem;"></p>
-        <ul id="product-list" class="studio-list"></ul>
+          <p id="count" class="field-help" style="margin-bottom:0.75rem;"></p>
+          <ul id="product-list" class="studio-list"></ul>
 
-        <div id="sample-box" class="panel mt-lg" hidden>
-          <p><strong>Sample products:</strong> the products marked "Sample" only show the layout. Remove them once your real products are in.</p>
-          <button id="remove-samples" class="btn btn--danger btn--small" type="button">Remove all sample products</button>
-        </div>
+          <div id="sample-box" class="panel mt-lg" hidden>
+            <p><strong>Sample products:</strong> the products marked "Sample" only show the layout. Remove them once your real products are in.</p>
+            <button id="remove-samples" class="btn btn--danger btn--small" type="button">Remove all sample products</button>
+          </div>
 
-        <p class="field-help mt-lg">Products marked <span class="chip chip--gold">Favourite</span> always show first on the Shop page. Use ↑ and ↓ to set the order of the rest.</p>
+          <p class="field-help mt-lg">Products save as soon as you change them. Products marked <span class="chip chip--gold">Favourite</span> always show first on the Shop page. Use ↑ and ↓ to set the order of the rest.</p>
+        </section>
+
+        <!-- ===== STATS & BRANDS (Work with me page) ===== -->
+        <section class="tab-panel" data-panel="stats" aria-label="Stats and brands" hidden>
+          <div class="panel">
+            <h2 class="panel-title">Stats</h2>
+            <p class="field-help">Shown on the Work with me page. Type numbers exactly as you want them shown, e.g. <code>12.4K</code> or <code>1.2M</code>.</p>
+            <div id="stats-fields"></div>
+            <div class="field-row">
+              <label for="stats-date">Last updated</label>
+              <input class="input input--box" id="stats-date" type="date">
+              <p class="field-help">Changes to today automatically when you edit a number.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Brands I've worked with</h2>
+            <p class="field-help">The section on the Work with me page stays hidden while this list is empty.</p>
+            <ul id="brand-rows" class="row-list"></ul>
+            <button id="add-brand" class="btn btn--outline btn--small" type="button">+ Add brand</button>
+          </div>
+          <button class="btn btn--primary save-btn" type="button" data-save="stats">Save stats &amp; brands</button>
+        </section>
+
+        <!-- ===== VIDEOS (Home page) ===== -->
+        <section class="tab-panel" data-panel="videos" aria-label="Videos" hidden>
+          <p class="field-help">The "Latest videos" cards on your Home page, in this order. Use the video's own link, for example <code>https://www.youtube.com/shorts/…</code>. Up to 6 videos.</p>
+          <ul id="video-rows" class="row-list"></ul>
+          <button id="add-video" class="btn btn--outline btn--small" type="button">+ Add video</button>
+          <button class="btn btn--primary save-btn" type="button" data-save="videos">Save videos</button>
+        </section>
+
+        <!-- ===== SHOP SETUP: categories and storefronts ===== -->
+        <section class="tab-panel" data-panel="shop" aria-label="Shop setup" hidden>
+          <div class="panel">
+            <h2 class="panel-title">Categories</h2>
+            <p class="field-help">The filter buttons on your Shop page, in this order. Renaming a category keeps its products. A category can only be removed once no products use it.</p>
+            <ul id="category-rows" class="row-list"></ul>
+            <button id="add-category" class="btn btn--outline btn--small" type="button">+ Add category</button>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Storefront buttons</h2>
+            <p class="field-help">The buttons at the top of your Shop page. Leave a link empty and its button says "coming soon".</p>
+            <ul id="storefront-rows" class="row-list"></ul>
+            <button id="add-storefront" class="btn btn--outline btn--small" type="button">+ Add storefront</button>
+          </div>
+          <button class="btn btn--primary save-btn" type="button" data-save="shop">Save shop setup</button>
+        </section>
+
+        <!-- ===== PHOTOS ===== -->
+        <section class="tab-panel" data-panel="photos" aria-label="Photos" hidden>
+          <p class="field-help">Pick a new photo for any spot below. It's cropped to the right shape and resized automatically. Photos you don't change stay as they are.</p>
+          <div id="photo-cards" class="photo-grid"></div>
+          <button class="btn btn--primary save-btn" type="button" data-save="photos">Save photos</button>
+        </section>
+
+        <!-- ===== ANNOUNCEMENT BAR ===== -->
+        <section class="tab-panel" data-panel="announcement" aria-label="Announcement" hidden>
+          <div class="panel">
+            <label class="check-row">
+              <input type="checkbox" id="ann-enabled">
+              Show the announcement bar on every page
+            </label>
+            <div class="field-row">
+              <label for="ann-text">Message</label>
+              <input class="input input--box" id="ann-text" type="text" maxlength="120" placeholder="My digital planner is here!">
+            </div>
+            <div class="field-row">
+              <label for="ann-link-text">Link text (optional)</label>
+              <input class="input input--box" id="ann-link-text" type="text" maxlength="40" placeholder="Shop now">
+            </div>
+            <div class="field-row">
+              <label for="ann-link-url">Link address (optional)</label>
+              <input class="input input--box" id="ann-link-url" type="text" spellcheck="false" placeholder="planner  or  https://…">
+              <p class="field-help">For one of your own pages, type just its name: <code>shop</code>, <code>planner</code>, <code>work-with-me</code>…</p>
+            </div>
+            <p class="field-help" style="margin-bottom:0.4rem;">Preview:</p>
+            <div id="ann-preview" class="announcement" style="border-radius:12px;"><p></p></div>
+          </div>
+          <button class="btn btn--primary save-btn" type="button" data-save="announcement">Save announcement</button>
+        </section>
+
+        <!-- ===== CONTACT, SOCIAL & EMAIL SIGN-UP ===== -->
+        <section class="tab-panel" data-panel="contact" aria-label="Contact and social" hidden>
+          <div class="panel">
+            <h2 class="panel-title">Emails</h2>
+            <div class="field-row">
+              <label for="c-collabs">Brand collaborations email</label>
+              <input class="input input--box" id="c-collabs" type="email" spellcheck="false">
+            </div>
+            <div class="field-row">
+              <label for="c-pr">PR email</label>
+              <input class="input input--box" id="c-pr" type="email" spellcheck="false">
+            </div>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Social media</h2>
+            <div class="field-row">
+              <label for="c-handle">Handle shown on the site</label>
+              <input class="input input--box" id="c-handle" type="text" spellcheck="false" placeholder="@obsessedwithishleen">
+            </div>
+            <div class="field-row">
+              <label for="c-instagram">Instagram link</label>
+              <input class="input input--box" id="c-instagram" type="url" spellcheck="false">
+            </div>
+            <div class="field-row">
+              <label for="c-tiktok">TikTok link</label>
+              <input class="input input--box" id="c-tiktok" type="url" spellcheck="false">
+            </div>
+            <div class="field-row">
+              <label for="c-youtube">YouTube link</label>
+              <input class="input input--box" id="c-youtube" type="url" spellcheck="false">
+            </div>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Email sign-up forms</h2>
+            <p class="field-help">Connect your email service so the sign-up forms on the Home and Planner pages collect real subscribers. In your service, create a sign-up form, choose its "HTML embed" option, and copy the address inside <code>action="…"</code>.</p>
+            <div class="field-row">
+              <label for="c-service">Email service</label>
+              <select class="input input--box" id="c-service">
+                <option value="none">Not connected yet</option>
+                <option value="kit">Kit (ConvertKit)</option>
+                <option value="mailchimp">Mailchimp</option>
+                <option value="mailerlite">MailerLite</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div id="signup-fields">
+              <div class="field-row">
+                <label for="c-action">Form address (action)</label>
+                <input class="input input--box" id="c-action" type="url" spellcheck="false" placeholder="https://…">
+              </div>
+              <div class="field-row">
+                <label for="c-field">Email field name</label>
+                <input class="input input--box" id="c-field" type="text" spellcheck="false">
+                <p class="field-help">Filled in for you when you pick a service. Check it matches <code>name="…"</code> on the email box in your service's embed code.</p>
+              </div>
+            </div>
+          </div>
+          <p class="field-help">Saving updates every page of the site at once.</p>
+          <button class="btn btn--primary save-btn" type="button" data-save="contact">Save contact &amp; social</button>
+        </section>
+
+        <!-- ===== SEARCH & SHARING (titles and descriptions) ===== -->
+        <section class="tab-panel" data-panel="seo" aria-label="Search and sharing" hidden>
+          <p class="field-help">How each page appears in Google results and in link previews on social media and messages. Aim for a title under 60 characters and a description under 155.</p>
+          <div id="seo-rows"><p class="field-help">Loading…</p></div>
+          <button class="btn btn--primary save-btn" type="button" data-save="seo">Save search &amp; sharing</button>
+        </section>
       </section>
     </div>
   </main>
@@ -232,12 +424,7 @@
 
       <div class="field-row">
         <label for="f-category">Category *</label>
-        <select class="input input--box" id="f-category" required>
-          <option value="lips">Lips</option>
-          <option value="makeup">Makeup</option>
-          <option value="skincare">Skincare</option>
-          <option value="hair">Hair</option>
-        </select>
+        <select class="input input--box" id="f-category" required></select>
       </div>
 
       <div class="field-row">

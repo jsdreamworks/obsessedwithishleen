@@ -39,6 +39,11 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- ANNOUNCEMENT BAR: edited from the Site Studio (product-studio page).
+       Please don't edit or remove the two studio:announcement lines. -->
+  <!-- studio:announcement:start -->
+  <!-- studio:announcement:end -->
+
   <!-- ===================== HEADER (same on every page) =====================
        If you add or rename a page, update this menu on EVERY page.
        aria-current="page" marks the page you are on. -->
@@ -109,11 +114,9 @@
     </section>
 
     <!-- ===================== LATEST VIDEOS =====================
-         To update a video card:
-           1. Replace the thumbnail image (assets/images/video-1.jpg, etc.)
-           2. Change the title text in <h3>
-           3. Change the href to the video's link (for example https://www.youtube.com/shorts/VIDEO_ID)
-         Right now every card links to the YouTube channel. -->
+         The video cards are edited from the Site Studio (product-studio page):
+         title, label, link and thumbnail. Please don't edit or remove the two
+         studio:videos lines; the studio replaces everything between them. -->
     <section class="section">
       <div class="container">
         <div class="section-header">
@@ -123,6 +126,7 @@
         </div>
 
         <div class="video-grid">
+          <!-- studio:videos:start -->
           <a class="card video-card" href="https://www.youtube.com/@obsessedwithishleen" target="_blank" rel="noopener">
             <div class="video-thumb">
               <img src="assets/images/video-1.jpg" width="540" height="960" loading="lazy" alt="">
@@ -158,6 +162,7 @@
               <span class="visually-hidden">(opens YouTube in a new tab)</span>
             </div>
           </a>
+          <!-- studio:videos:end -->
         </div>
 
         <div class="btn-group mt-lg">

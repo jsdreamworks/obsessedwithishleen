@@ -2,6 +2,15 @@
   "_help": "This file lists the products on the Shop page. Each product sits between { and }. Products are separated by commas. See README.md for step-by-step instructions. category must be one of: lips, makeup, skincare, hair. Set featured to true to show a product first with a 'Favourite' badge. The 4 products below are SAMPLES: delete them once you add your own.",
   "products": [
     {
+      "name": "La Roche Posay Anthelios Ultra Fluid Face & Body Sunscreen SPF 50+",
+      "brand": "La Roche Posay",
+      "category": "skincare",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81zDupAZxEL._SL1500_.jpg",
+      "link": "https://www.amazon.ca/dp/B08BMV5VDL?th=1&linkCode=ll2&tag=ishleenkaur0f-20&linkId=e279eb356686971265b94037ab23409b&gaOptInStatus=true&ref_=as_li_ss_tl",
+      "note": "Face sunscreen with SPF 50+ that provides high UVA and UVB protection for all skin types; an ultra-fluid formula that makes a generous daily application feel comfortable and weightless on skin",
+      "featured": false
+    },
+    {
       "name": "L’Oréal Paris Colour Riche Intense Volume Matte Lipstick - Up to 16H Wear",
       "brand": "L’Oréal Paris",
       "category": "lips",

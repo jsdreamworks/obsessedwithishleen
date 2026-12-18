@@ -33,6 +33,8 @@
   let pendingImage = null; // a photo picked in the pop-up, waiting to upload
   let saveChain = Promise.resolve(); // saves run one at a time, in order
   let savesInProgress = 0;           // how many saves are waiting or running
+  let expectedLive = null;           // the product list the live site should show (as text)
+  let liveTimer = null;              // timer for checking the live site
   const localPreviews = {}; // freshly uploaded photos, shown before the site republishes
 
   // ---------- Page elements ----------
@@ -137,6 +139,7 @@
     }
 
     fileData = Array.isArray(parsed) ? { products: parsed } : parsed;
+    expectedLive = JSON.stringify(fileData.products || []);
     const list = Array.isArray(fileData.products) ? fileData.products : [];
     products = list.map(fixProduct).filter(Boolean);
     render();
@@ -167,6 +170,8 @@
         }
       });
       fileSha = result.content.sha;
+      expectedLive = JSON.stringify(fileData.products);
+      watchLiveSite(true);
       setStatus("Saved ✓ " + message + ". The live site updates in about a minute.", "ok");
     }).catch(async function (error) {
       console.error(error);
@@ -197,6 +202,52 @@
     return path;
   }
 
+
+  /* -------------------------------------------------------------------
+     Live site check
+     Nobody can clear the cache on visitors' devices, and it isn't needed:
+     the Shop page always asks for the newest products.json. What takes a
+     moment is GitHub publishing the change. This checks the live site
+     (the same website this page is on) until it shows your latest save.
+     ------------------------------------------------------------------- */
+  function setLive(message, state) {
+    const el = $("live-status");
+    el.textContent = message;
+    el.dataset.state = state;
+  }
+
+  async function liveMatches() {
+    // The ?check= part makes sure we get a fresh copy, not a saved one
+    const response = await fetch("data/products.json?check=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) return false;
+    const data = await response.json();
+    const list = Array.isArray(data) ? data : data.products;
+    return JSON.stringify(list) === expectedLive;
+  }
+
+  // afterSave: true right after saving (waits a little before the first check)
+  function watchLiveSite(afterSave) {
+    clearTimeout(liveTimer);
+    if (expectedLive === null) return;
+    const started = Date.now();
+    setLive(afterSave ? "Publishing your change… usually about a minute." : "Checking the live site…", "wait");
+
+    async function check() {
+      let matches = false;
+      try { matches = await liveMatches(); } catch (e) { /* offline or not published yet */ }
+      if (matches) {
+        setLive("Live ✓ Everyone visiting your Shop page now sees this version.", "ok");
+        return;
+      }
+      if (Date.now() - started > 6 * 60 * 1000) {
+        setLive("Not live yet. GitHub can be slow sometimes: tap Check live site again in a few minutes, or look at the Actions tab on GitHub.", "slow");
+        return;
+      }
+      setLive("Publishing your change… usually about a minute.", "wait");
+      liveTimer = setTimeout(check, 10000);
+    }
+    liveTimer = setTimeout(check, afterSave ? 15000 : 0);
+  }
 
   /* -------------------------------------------------------------------
      Auto-fix: tidy up a product so the Shop page can always show it
@@ -314,6 +365,7 @@
   });
 
   $("search").addEventListener("input", render);
+  $("check-live").addEventListener("click", function () { watchLiveSite(false); });
   $("category-filter").addEventListener("change", render);
 
   $("remove-samples").addEventListener("click", function () {
@@ -473,6 +525,7 @@
       await loadProducts();
       if (remember) localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
       showManage(true);
+      watchLiveSite(false);
     } catch (error) {
       console.error(error);
       config = null;

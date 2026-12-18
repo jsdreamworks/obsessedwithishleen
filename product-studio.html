@@ -95,6 +95,14 @@
     .form-error { color: #9B2C22; font-weight: 600; font-size: 0.88rem; }
     .form-error:empty { display: none; }
     .editor-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+    /* Live site status line */
+    .live-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .live-status { margin: 0; font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+    .live-status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #C9B9A6; flex-shrink: 0; }
+    .live-status[data-state="ok"]::before { background: #3E8E41; }
+    .live-status[data-state="wait"]::before { background: #D9A441; animation: pulse 1.2s ease-in-out infinite; }
+    .live-status[data-state="slow"]::before { background: #B5473C; }
+    @keyframes pulse { 50% { opacity: 0.3; } }
     .empty { text-align: center; padding: 2rem 1rem; border: 1px dashed var(--color-border); border-radius: var(--radius); }
 
     @media (min-width: 600px) {
@@ -169,6 +177,12 @@
         <div class="panel connected-bar">
           <span>Connected to <strong id="repo-label"></strong></span>
           <button id="disconnect" class="btn btn--outline btn--small" type="button">Disconnect</button>
+        </div>
+
+        <!-- Live site status: shows when your latest change is live for everyone -->
+        <div class="panel live-bar">
+          <p id="live-status" class="live-status" role="status" aria-live="polite" data-state="idle">Live site status will show here.</p>
+          <button id="check-live" class="btn btn--outline btn--small" type="button">Check live site</button>
         </div>
 
         <h2 id="manage-heading" class="visually-hidden">Your products</h2>

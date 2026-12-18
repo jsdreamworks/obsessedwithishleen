@@ -1,4 +1,14 @@
 {
   "_help": "This file lists the products on the Shop page. Each product sits between { and }. Products are separated by commas. See README.md for step-by-step instructions. category must be one of: lips, makeup, skincare, hair. Set featured to true to show a product first with a 'Favourite' badge. The 4 products below are SAMPLES: delete them once you add your own.",
-  "products": []
+  "products": [
+    {
+      "name": "Fino Premium Touch penetration Essence Hair Mask 230g",
+      "brand": "Fino",
+      "category": "hair",
+      "image": "https://m.media-amazon.com/images/I/61rm+qr8mLL._AC_SL500_.jpg",
+      "link": "https://www.amazon.ca/dp/B00YM1MEJI?amp=&crid=3AIKLCR79SJK4&amp=&sprefix=fino+mask&linkCode=ll2&tag=ishleenkaur0f-20&linkId=3af537d053df3bc4e45f81d730287cbb&gaOptInStatus=true&ref_=as_li_ss_tl",
+      "note": "My wash day secret: the Japanese hair mask everyone raves about, and it's worth the hype. It's affordable deep conditioning that actually works. Five minutes once or twice a week, and my hair feels silky, soft and so much shinier.",
+      "featured": false
+    }
+  ]
 }

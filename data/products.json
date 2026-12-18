@@ -1,15 +1,4 @@
 {
   "_help": "This file lists the products on the Shop page. Each product sits between { and }. Products are separated by commas. See README.md for step-by-step instructions. category must be one of: lips, makeup, skincare, hair. Set featured to true to show a product first with a 'Favourite' badge. The 4 products below are SAMPLES: delete them once you add your own.",
-  "products": [
-    {
-      "name": "SAMPLE: Skin Tint SPF 30",
-      "brand": "Sample Brand",
-      "category": "makeup",
-      "image": "assets/images/product-sample-2.jpg",
-      "link": "https://www.amazon.ca/",
-      "note": "Light coverage that still looks like skin. Great first base product for beginners.",
-      "featured": false,
-      "sample": true
-    }
-  ]
+  "products": []
 }

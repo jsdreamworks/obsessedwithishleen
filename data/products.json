@@ -2,6 +2,15 @@
   "_help": "This file lists the products on the Shop page. Each product sits between { and }. Products are separated by commas. See README.md for step-by-step instructions. category must be one of: lips, makeup, skincare, hair. Set featured to true to show a product first with a 'Favourite' badge. The 4 products below are SAMPLES: delete them once you add your own.",
   "products": [
     {
+      "name": "L’Oréal Paris Colour Riche Intense Volume Matte Lipstick - Up to 16H Wear",
+      "brand": "L’Oréal Paris",
+      "category": "lips",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61m3xdJSn8L._AC_SL1500_.jpg",
+      "link": "https://www.amazon.ca/dp/B0BFYZLTMW?th=1&linkCode=ll2&tag=ishleenkaur0f-20&linkId=d14daa458657e2ddbecea73500c92b86&gaOptInStatus=true&ref_=as_li_ss_tl",
+      "note": "Colour Riche Intense Volume Matte is a powdery matte lipstick that lasts for up to 16H. Benefit from an all-day matte finish that does not look flat.",
+      "featured": true
+    },
+    {
       "name": "Sky Organics Organic Castor Oil 16oz, Pure, Cold Pressed and Hexane Free",
       "brand": "Sky Organics",
       "category": "hair",

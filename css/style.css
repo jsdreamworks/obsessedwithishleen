@@ -334,6 +334,31 @@ ul {
 /* ---------------------------------------------------------------------
    5. HEADER AND MOBILE MENU
    --------------------------------------------------------------------- */
+
+/* Announcement bar at the very top (switched on in the Site Studio) */
+.announcement {
+  background: var(--color-text);
+  color: var(--color-bg);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.6rem 0;
+}
+
+.announcement p {
+  margin: 0;
+}
+
+.announcement a {
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-left: 0.35rem;
+  white-space: nowrap;
+}
+
+.announcement a:hover {
+  color: #FFF;
+}
 .site-header {
   position: sticky;
   top: 0;

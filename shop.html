@@ -39,6 +39,11 @@
 <body data-needs-settings>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- ANNOUNCEMENT BAR: edited from the Site Studio (product-studio page).
+       Please don't edit or remove the two studio:announcement lines. -->
+  <!-- studio:announcement:start -->
+  <!-- studio:announcement:end -->
+
   <!-- ===================== HEADER (same on every page) =====================
        If you add or rename a page, update this menu on EVERY page.
        marks the page you are on. -->
@@ -96,13 +101,17 @@
       <div class="container">
         <h2 id="products-heading" class="visually-hidden">Products</h2>
 
-        <!-- Category filters. data-category must match the "category" words in products.json -->
+        <!-- Category filters: edited from the Site Studio (product-studio page).
+             data-category must match the "category" words in products.json.
+             Please don't edit or remove the two studio:categories lines. -->
         <div class="filters" role="group" aria-label="Filter products by category">
           <button class="filter-btn" type="button" data-category="all" aria-pressed="true">All</button>
+          <!-- studio:categories:start -->
           <button class="filter-btn" type="button" data-category="lips" aria-pressed="false">Lips</button>
           <button class="filter-btn" type="button" data-category="makeup" aria-pressed="false">Makeup</button>
           <button class="filter-btn" type="button" data-category="skincare" aria-pressed="false">Skincare</button>
           <button class="filter-btn" type="button" data-category="hair" aria-pressed="false">Hair</button>
+          <!-- studio:categories:end -->
         </div>
 
         <p id="result-count" class="visually-hidden" aria-live="polite"></p>

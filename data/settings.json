@@ -1,6 +1,5 @@
 {
-  "_help": "Site settings you can edit without touching any HTML. See README.md for instructions. Leave a storefront url as \"\" (empty) and its button shows 'coming soon' instead of a broken link.",
-
+  "_help": "Site settings. The easiest way to change them is the Site Studio at /product-studio. Leave a storefront url as \"\" (empty) and its button shows 'coming soon' instead of a broken link.",
   "storefronts": [
     {
       "label": "Amazon storefront",
@@ -11,7 +10,6 @@
       "url": ""
     }
   ],
-  
   "stats": {
     "_help": "Type numbers exactly as you want them shown, e.g. \"12.4K\" or \"1.2M\". lastUpdated is YEAR-MONTH-DAY.",
     "lastUpdated": "2026-12-15",
@@ -39,6 +37,64 @@
       }
     ]
   },
-
-  "brandsFeatured": []
+  "brandsFeatured": [],
+  "categories": [
+    {
+      "key": "lips",
+      "label": "Lips"
+    },
+    {
+      "key": "makeup",
+      "label": "Makeup"
+    },
+    {
+      "key": "skincare",
+      "label": "Skincare"
+    },
+    {
+      "key": "hair",
+      "label": "Hair"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Placeholder: My everyday nude lip combo",
+      "label": "Lip combo",
+      "url": "https://www.youtube.com/@obsessedwithishleen",
+      "image": "assets/images/video-1.jpg"
+    },
+    {
+      "title": "Placeholder: 5-minute makeup for beginners",
+      "label": "Beginner makeup",
+      "url": "https://www.youtube.com/@obsessedwithishleen",
+      "image": "assets/images/video-2.jpg"
+    },
+    {
+      "title": "Placeholder: My wash day routine",
+      "label": "Hair care",
+      "url": "https://www.youtube.com/@obsessedwithishleen",
+      "image": "assets/images/video-3.jpg"
+    }
+  ],
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "linkText": "",
+    "linkUrl": ""
+  },
+  "contact": {
+    "collabs": "collabs@ishleenkaur.com",
+    "pr": "pr@ishleenkaur.com"
+  },
+  "social": {
+    "handle": "@obsessedwithishleen",
+    "instagram": "https://www.instagram.com/obsessedwithishleen",
+    "tiktok": "https://www.tiktok.com/@obsessedwithishleen",
+    "youtube": "https://www.youtube.com/@obsessedwithishleen"
+  },
+  "signup": {
+    "action": "",
+    "emailField": "email"
+  },
+  "_studio_help": "categories, videos, announcement, contact, social and signup are managed by the Site Studio, which also updates the website pages. Change them there rather than here, or the pages won't match."
 }

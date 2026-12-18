@@ -34,19 +34,34 @@ GitHub Pages hosts it for free, and any change you save on GitHub goes live with
 All products on the Shop page come from one file: **`data/products.json`**.
 You never need to touch any HTML to change products.
 
-### The easy way: Product Studio (recommended)
+### The easy way: Site Studio (recommended)
 
 Go to **https://ishleenkaur.com/product-studio** on your phone or computer. Bookmark it, because it isn't linked anywhere on the site.
 
-There you can add, edit, reorder and delete products, upload product photos, and remove the sample products, all with buttons.
-Every change saves to `data/products.json` on GitHub straight away, and the live Shop page updates in about a minute.
+The Site Studio has a tab for each kind of update:
+
+| Tab | What you can change |
+|---|---|
+| **Products** | Add, edit, reorder and delete products, upload product photos, mark favourites, remove the samples. Saves instantly. |
+| **Stats & brands** | Followers and views for each platform (the "last updated" date sets itself), and the brands you've worked with. |
+| **Videos** | The "Latest videos" cards on the Home page: title, label, link and thumbnail. Add, remove or reorder them (up to 6). |
+| **Shop setup** | The Shop's categories (add, rename, reorder, remove) and the storefront buttons (Amazon, LTK, or any others). |
+| **Photos** | Your headshot, About photo, Planner preview and the link-preview image, cropped to the right size automatically. |
+| **Announcement** | An optional bar across the top of every page, with a message and a link. Switch it on or off. |
+| **Contact & social** | Your collabs and PR emails, social handle and links (changed on every page at once), and the email sign-up connection. |
+| **Search & sharing** | The title and description each page shows in Google and in link previews. |
+
+Every tab except Products has a **Save** button. A dot on a tab means it has unsaved changes.
+After each save, the **live status** line shows "Publishing…" and then "Live ✓" once everyone can see the change.
+
+Products are saved to `data/products.json` on GitHub straight away, and the live Shop page updates in about a minute.
 It always writes a clean, valid file and fixes small mistakes for you: it adds a missing `https://`, tidies spaces and fixes category spellings, so the Shop page can't break.
 Photos you upload are shrunk to 800 px and saved in `assets/images/products/`.
 
 **First time only:** the studio needs a GitHub access key so it's allowed to save:
 
 1. On GitHub, go to **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token** (direct link: <https://github.com/settings/personal-access-tokens/new>).
-2. **Token name:** `Product Studio`. **Expiration:** up to 1 year (set a reminder to make a new one).
+2. **Token name:** `Site Studio`. **Expiration:** up to 1 year (set a reminder to make a new one).
 3. **Resource owner:** the account that owns this repository.
 4. **Repository access:** *Only select repositories* → `obsessedwithishleen`.
 5. **Permissions** → **Repository permissions** → **Contents** → **Read and write**. Leave everything else as it is.
@@ -146,7 +161,10 @@ You can link straight to a category, for example in your Instagram bio:
 
 ## 2. Update your stats, storefront links and brands
 
-These all live in **`data/settings.json`**. Edit it the same way as `products.json`, and the same comma and quote rules apply.
+**The easy way:** the **Stats & brands** and **Shop setup** tabs in the Site Studio (section 1).
+
+By hand: these all live in **`data/settings.json`**. Edit it the same way as `products.json`, and the same comma and quote rules apply.
+Don't change `categories`, `videos`, `announcement`, `contact`, `social` or `signup` by hand: the Site Studio also updates the website pages when they change, so edit those in the studio.
 
 ### Storefront links (Shop page buttons)
 
@@ -198,6 +216,8 @@ While the list is empty (`[]`), the "Brands I've worked with" section is hidden.
 ---
 
 ## 3. Replace placeholder images
+
+**The easy way:** the **Photos** tab (headshot, About photo, Planner preview, link-preview image) and the **Videos** tab (video thumbnails) in the Site Studio.
 
 All images are in **`assets/images/`**. Each placeholder is a pink or cream box that says "PLACEHOLDER" and shows its own file name.
 
@@ -297,10 +317,11 @@ Then open the address it prints (usually <http://localhost:3000>). This needs No
 These are in the HTML files. Edit them on GitHub with the pencil icon, change only the words between the tags, and leave the `<…>` parts as they are.
 
 - **Intro text on the Home page:** `index.html`, the section marked `SHORT INTRO`.
-- **Latest videos on the Home page:** `index.html`, the section marked `LATEST VIDEOS`. For each card, change the title inside `<h3>…</h3>`, the small label in `video-meta`, and the `href="…"` to the video's own link (for example `https://www.youtube.com/shorts/VIDEO_ID`). Replace the thumbnail images `video-1.jpg` to `video-3.jpg`.
+- **Latest videos on the Home page:** use the **Videos** tab in the Site Studio.
 - **Your story:** `about.html`, the section marked `HER STORY`. Every placeholder paragraph starts with `[Placeholder]`.
 - **Planner features list:** `planner.html`.
 - **Colours and fonts:** the top of `css/style.css`, section 1. Every colour is a variable (for example `--color-accent: #F4C2C2;`). Change it once and it updates everywhere.
+- **Marked areas:** some pages contain lines like `<!-- studio:videos:start -->` and `<!-- studio:videos:end -->`. The Site Studio replaces everything between them, so don't delete those lines, and make changes there in the studio rather than by hand.
 - **Menu and footer:** these are copied in every page (`index.html`, `shop.html`, `work-with-me.html`, `about.html`, `contact.html`, `planner.html`, `404.html`). If you change one, change them all.
 - **New pages:** add them to the menu on every page and to `sitemap.xml`. Link to them **without** `.html`: a file called `faq.html` is linked as `href="faq"` and lives at `ishleenkaur.com/faq`.
 
@@ -309,6 +330,8 @@ These are in the HTML files. Edit them on GitHub with the pencil icon, change on
 Every link on the site leaves off `.html`, so the addresses are short and clean: `ishleenkaur.com/shop`, `/work-with-me`, `/about`, `/contact`, `/planner`. GitHub Pages finds the matching `.html` file automatically. Old addresses with `.html` still work, so nothing breaks if someone shares one.
 
 ### Connect the email sign-up forms
+
+**The easy way:** in the Site Studio, open **Contact & social**, pick your email service under "Email sign-up forms", and paste the form address. The steps below do the same by hand.
 
 The sign-up forms on the Home and Planner pages are ready to go, but GitHub Pages can't store email addresses.
 Until you connect an email service, a visitor who signs up sees a friendly "the list isn't open quite yet" message, and nothing is saved.
@@ -339,8 +362,8 @@ js/main.js          Menu, sign-up forms, stats (shared by every page)
 js/shop.js          Builds the Shop page
 data/products.json  YOUR PRODUCTS
 data/settings.json  YOUR STATS, STOREFRONT LINKS AND BRANDS
-product-studio.html Private page for managing products (not linked anywhere)
-js/studio.js        Makes the Product Studio work
+product-studio.html Private Site Studio for updating the site (not linked anywhere)
+js/studio.js        Makes the Site Studio work
 assets/images/      All images and icons
 CNAME               Tells GitHub Pages to use ishleenkaur.com
 robots.txt          Tells search engines they can read the site

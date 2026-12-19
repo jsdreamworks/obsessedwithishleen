@@ -77,7 +77,7 @@
     }
   ],
   "announcement": {
-    "enabled": true,
+    "enabled": false,
     "text": "Site is Live",
     "linkText": "Shop Now",
     "linkUrl": "/planner"

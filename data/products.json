@@ -2,12 +2,12 @@
   "_help": "This file lists the products on the Shop page. Each product sits between { and }. Products are separated by commas. See README.md for step-by-step instructions. category must be one of: lips, makeup, skincare, hair. Set featured to true to show a product first with a 'Favourite' badge. The 4 products below are SAMPLES: delete them once you add your own.",
   "products": [
     {
-      "name": "OLAPLEX N°.4 Bond Maintenance™ Strengthening Shampoo | Bond Repair",
+      "name": "N°.4 Bond Maintenance™ Shampoo",
       "brand": "OLAPLEX",
       "category": "hair",
       "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61OaFWpCgAL._SL1500_.jpg",
       "link": "https://www.amazon.ca/Olaplex-Bond-Maintenance-Shampoo-No-4/dp/B07D37PQGL?crid=DHDKWIUIV14I&dib=eyJ2IjoiMSJ9.Y7jFjYoZ_ppo2pPv7LVjRIc4Diu91ZKxsp8r5MXR-HHQUMV37wMuImsN1HegZEW30i0CFt-vNSnyyuvotFq3HCQqYeF9RUMbyzjGso51IOEkE0SiBLjuEKfAWLS1OUM7nXUd-AyaAU337y1aCd4rsQ6tI1qaDylWvaieaZ9ewbdfyOuVQLIOD8bqNlrfQe49i_l70-4Y_Swnjmg7xWoOX7cIqq_r6QX3vrojM06Wc4WEjtybaRgkhXgO1Iit1MzX1Q6LUnIBWA2uL-lIseXJXFCoqGuSzudD2TeQUzoP8cM.9gRbDeqaIw9zcCE04Fl2KYI-AU7usF9-QY0BNczAVXA&dib_tag=se&keywords=olaplex%2Bshampoo&qid=1797568702&sprefix=olaplex%2Caps%2C149&sr=8-1&th=1&linkCode=ll2&tag=ishleenkaur0f-20&linkId=bc43f391963e879865be3a6eac5c1311&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "note": "",
+      "note": "Strengthening and Bond Repair",
       "featured": true
     },
     {

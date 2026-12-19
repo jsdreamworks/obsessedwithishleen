@@ -77,10 +77,10 @@
     }
   ],
   "announcement": {
-    "enabled": false,
-    "text": "",
-    "linkText": "",
-    "linkUrl": ""
+    "enabled": true,
+    "text": "Site is Live",
+    "linkText": "Shop Now",
+    "linkUrl": "/planner"
   },
   "contact": {
     "collabs": "collabs@ishleenkaur.com",

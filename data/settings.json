@@ -93,8 +93,9 @@
     "youtube": "https://www.youtube.com/@obsessedwithishleen"
   },
   "signup": {
-    "action": "",
-    "emailField": "email"
+    "action": "https://app.kit.com/forms/10392595/subscriptions",
+    "emailField": "email_address",
+    "service": "kit"
   },
   "_studio_help": "categories, videos, announcement, contact, social and signup are managed by the Site Studio, which also updates the website pages. Change them there rather than here, or the pages won't match."
 }

@@ -47,7 +47,7 @@
     { path: "planner.html", name: "Planner" }
   ];
   const SITE_PHOTOS = [
-    { path: "assets/images/headshot.jpg", name: "Headshot", where: "Home page, top", w: 800, h: 1000 },
+    { path: "assets/images/portrait.webp", name: "Portrait", where: "Home page, top", w: 800, h: 1000 },
     { path: "assets/images/about-photo.jpg", name: "About photo", where: "About page", w: 800, h: 1000 },
     { path: "assets/images/planner-preview.jpg", name: "Planner preview", where: "Planner page", w: 800, h: 1000 },
     { path: "assets/images/og-image.jpg", name: "Link preview image", where: "Shown when your link is shared", w: 1200, h: 630 }
@@ -174,10 +174,17 @@
     });
   }
 
-  function canvasToJpeg(canvas) {
+  function canvasToJpeg(canvas, type) {
     return new Promise(function (resolve, reject) {
-      canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error("resize failed")); }, "image/jpeg", 0.82);
+      canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error("resize failed")); }, type || "image/jpeg", 0.82);
     });
+  }
+
+  // Makes a WebP photo where the browser can. Browsers that can't (some older
+  // iPhones) make a JPEG instead; it still shows correctly under a .webp name.
+  async function canvasToWebp(canvas) {
+    const blob = await canvasToJpeg(canvas, "image/webp");
+    return blob.type === "image/webp" ? blob : canvasToJpeg(canvas);
   }
 
   // Shrinks a photo so its longest side is at most maxSize (keeps the shape)
@@ -194,8 +201,9 @@
     return canvasToJpeg(canvas);
   }
 
-  // Crops a photo to exactly width x height (from the middle), like "cover"
-  async function cropImage(file, width, height) {
+  // Crops a photo to exactly width x height (from the middle), like "cover".
+  // asWebp: save as WebP (for files whose name ends in .webp)
+  async function cropImage(file, width, height, asWebp) {
     const img = await loadImage(file);
     const scale = Math.max(width / img.width, height / img.height);
     const sw = width / scale, sh = height / scale;
@@ -207,7 +215,7 @@
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, width, height);
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
-    return canvasToJpeg(canvas);
+    return asWebp ? canvasToWebp(canvas) : canvasToJpeg(canvas);
   }
 
   function imageSrc(path) {
@@ -1002,7 +1010,7 @@
     if (!input || !input.files[0]) return;
     const ph = SITE_PHOTOS[Number(input.dataset.photo)];
     try {
-      const blob = await cropImage(input.files[0], ph.w, ph.h);
+      const blob = await cropImage(input.files[0], ph.w, ph.h, /\.webp$/.test(ph.path));
       photoDrafts[ph.path] = blob;
       const card = input.closest(".photo-card");
       card.querySelector("img").src = await blobToDataURL(blob);

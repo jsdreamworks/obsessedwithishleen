@@ -46,7 +46,7 @@ The Site Studio has a tab for each kind of update:
 | **Stats & brands** | Followers and views for each platform (the "last updated" date sets itself), and the brands you've worked with. |
 | **Videos** | The "Latest videos" cards on the Home page: title, label, link and thumbnail. Add, remove or reorder them (up to 6). |
 | **Shop setup** | The Shop's categories (add, rename, reorder, remove) and the storefront buttons (Amazon, LTK, or any others). |
-| **Photos** | Your headshot, About photo, Planner preview and the link-preview image, cropped to the right size automatically. |
+| **Photos** | Your portrait, About photo, Planner preview and the link-preview image, cropped to the right size automatically. |
 | **Announcement** | An optional bar across the top of every page, with a message and a link. Switch it on or off. |
 | **Contact & social** | Your collabs and PR emails, social handle and links (changed on every page at once), and the email sign-up connection. |
 | **Search & sharing** | The title and description each page shows in Google and in link previews. |
@@ -217,7 +217,7 @@ While the list is empty (`[]`), the "Brands I've worked with" section is hidden.
 
 ## 3. Replace placeholder images
 
-**The easy way:** the **Photos** tab (headshot, About photo, Planner preview, link-preview image) and the **Videos** tab (video thumbnails) in the Site Studio.
+**The easy way:** the **Photos** tab (portrait, About photo, Planner preview, link-preview image) and the **Videos** tab (video thumbnails) in the Site Studio.
 
 All images are in **`assets/images/`**. Each placeholder is a pink or cream box that says "PLACEHOLDER" and shows its own file name.
 
@@ -225,12 +225,12 @@ All images are in **`assets/images/`**. Each placeholder is a pink or cream box 
 
 1. Open the `assets/images` folder on GitHub.
 2. Click **Add file** → **Upload files**.
-3. Drag in your photo, renamed to match the placeholder (for example `headshot.jpg`).
+3. Drag in your photo, renamed to match the placeholder (for example `about-photo.jpg`).
 4. Click **Commit changes**. GitHub replaces the old file.
 
 | File | Where it appears | Best size and shape |
 |---|---|---|
-| `headshot.jpg` | Home page, top | 800 × 1000 px, portrait (4:5) |
+| `portrait.webp` | Home page, top | 800 × 1000 px, portrait (4:5). Must be a WebP file with this exact name |
 | `about-photo.jpg` | About page | 800 × 1000 px, portrait (4:5) |
 | `video-1.jpg`, `video-2.jpg`, `video-3.jpg` | Home page, "Latest videos" | 540 × 960 px, vertical (9:16) |
 | `planner-preview.jpg` | Planner page | 800 × 1000 px, portrait (4:5) |
@@ -243,7 +243,7 @@ Use your own photos. Amazon's rules don't allow copying product images from its 
 
 **Keep the site fast:** before uploading, shrink each photo at [squoosh.app](https://squoosh.app) (free). Aim for under 200 KB per image. Photos straight from a phone are often 3 to 5 MB, which makes the site slow on mobile data.
 
-**Using a different file name or format** (for example `headshot.webp`): search the HTML files for the old name and change it there too.
+**Using a different file name or format** (for example `about-photo.webp`): search the HTML files for the old name and change it there too.
 
 ---
 

@@ -47,6 +47,7 @@ The Site Studio has a tab for each kind of update:
 | **Videos** | The "Latest videos" cards on the Home page: title, label, link and thumbnail. Add, remove or reorder them (up to 6). |
 | **Shop setup** | The Shop's categories (add, rename, reorder, remove) and the storefront buttons (Amazon, LTK, or any others). |
 | **Photos** | Your portrait, About photo, Planner preview and the link-preview image, cropped to the right size automatically. |
+| **About story** | The heading and story on the About page. Leave an empty line between paragraphs. |
 | **Announcement** | An optional bar across the top of every page, with a message and a link. Switch it on or off. |
 | **Contact & social** | Your collabs and PR emails, social handle and links (changed on every page at once), and the email sign-up connection. |
 | **Search & sharing** | The title and description each page shows in Google and in link previews. |
@@ -318,7 +319,7 @@ These are in the HTML files. Edit them on GitHub with the pencil icon, change on
 
 - **Intro text on the Home page:** `index.html`, the section marked `SHORT INTRO`.
 - **Latest videos on the Home page:** use the **Videos** tab in the Site Studio.
-- **Your story:** `about.html`, the section marked `HER STORY`. Every placeholder paragraph starts with `[Placeholder]`.
+- **Your story:** the Site Studio's **About story** tab. The current text is a starting draft; replace it with your own words.
 - **Planner features list:** `planner.html`.
 - **Colours and fonts:** the top of `css/style.css`, section 1. Every colour is a variable (for example `--color-accent: #F4C2C2;`). Change it once and it updates everywhere.
 - **Marked areas:** some pages contain lines like `<!-- studio:videos:start -->` and `<!-- studio:videos:end -->`. The Site Studio replaces everything between them, so don't delete those lines, and make changes there in the studio rather than by hand.

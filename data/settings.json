@@ -93,8 +93,18 @@
     "youtube": "https://www.youtube.com/@obsessedwithishleen"
   },
   "signup": {
-    "action": "",
-    "emailField": "email"
+    "action": "https://app.kit.com/forms/10392595/subscriptions",
+    "emailField": "email_address",
+    "service": "kit"
   },
-  "_studio_help": "categories, videos, announcement, contact, social and signup are managed by the Site Studio, which also updates the website pages. Change them there rather than here, or the pages won't match."
+  "_studio_help": "categories, videos, announcement, contact, social and signup are managed by the Site Studio, which also updates the website pages. Change them there rather than here, or the pages won't match.",
+  "story": {
+    "heading": "How it all started",
+    "paragraphs": [
+      "I've always been the friend people asked, \"What lipstick is that?\" What started as playing with liners and lipsticks to find the perfect shade turned into a full-on obsession, and eventually into Obsessed with Ishleen.",
+      "I remember feeling overwhelmed when I first got into makeup. There were so many products, so many steps, and so many rules. So I made the kind of content I wish I'd had: simple, honest and beginner-friendly.",
+      "Today I share lip combos, easy makeup, skincare and hair care routines, and the mindset shifts that helped me feel more confident. Everything I recommend is something I've tried myself.",
+      "I'm based in Ontario, Canada."
+    ]
+  }
 }

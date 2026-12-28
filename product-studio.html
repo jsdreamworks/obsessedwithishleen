@@ -230,6 +230,7 @@
           <button class="tab" type="button" data-tab="videos" aria-pressed="false">Videos</button>
           <button class="tab" type="button" data-tab="shop" aria-pressed="false">Shop setup</button>
           <button class="tab" type="button" data-tab="photos" aria-pressed="false">Photos</button>
+          <button class="tab" type="button" data-tab="story" aria-pressed="false">About story</button>
           <button class="tab" type="button" data-tab="announcement" aria-pressed="false">Announcement</button>
           <button class="tab" type="button" data-tab="contact" aria-pressed="false">Contact &amp; social</button>
           <button class="tab" type="button" data-tab="seo" aria-pressed="false">Search &amp; sharing</button>
@@ -305,6 +306,23 @@
           <p class="field-help">Pick a new photo for any spot below. It's cropped to the right shape and resized automatically. Photos you don't change stay as they are.</p>
           <div id="photo-cards" class="photo-grid"></div>
           <button class="btn btn--primary save-btn" type="button" data-save="photos">Save photos</button>
+        </section>
+
+        <!-- ===== ANNOUNCEMENT BAR ===== -->
+        <section class="tab-panel" data-panel="story" aria-label="About story" hidden>
+          <div class="panel">
+            <p class="field-help">Shown on the About page, next to your photo.</p>
+            <div class="field-row">
+              <label for="story-heading">Heading</label>
+              <input class="input input--box" id="story-heading" type="text" maxlength="80" placeholder="How it all started">
+            </div>
+            <div class="field-row">
+              <label for="story-text">Your story</label>
+              <textarea class="input input--box" id="story-text" rows="14" maxlength="4000" placeholder="Write your story here."></textarea>
+              <p class="field-help">Leave an empty line between paragraphs. Each block of text becomes its own paragraph on the page. Avoid naming your city: the site only says "Ontario, Canada".</p>
+            </div>
+          </div>
+          <button class="btn btn--primary save-btn" type="button" data-save="story">Save story</button>
         </section>
 
         <!-- ===== ANNOUNCEMENT BAR ===== -->

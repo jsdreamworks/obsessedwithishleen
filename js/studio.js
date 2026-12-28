@@ -1023,6 +1023,31 @@
 
 
   /* ===================================================================
+     ABOUT STORY
+     =================================================================== */
+  function renderStory() {
+    const st = settings.story || {};
+    $("story-heading").value = st.heading || "How it all started";
+    $("story-text").value = (st.paragraphs || []).join("\n\n");
+  }
+
+  // Splits the text box into paragraphs at empty lines
+  function readStory() {
+    return {
+      heading: $("story-heading").value.trim(),
+      paragraphs: $("story-text").value.split(/\n\s*\n/)
+        .map(function (p) { return p.replace(/\s+/g, " ").trim(); })
+        .filter(Boolean)
+    };
+  }
+
+  function storyHTML(st) {
+    return '          <h2 id="story-heading">' + escapeHTML(st.heading) + "</h2>\n" +
+      st.paragraphs.map(function (p) { return "          <p>" + escapeHTML(p) + "</p>\n"; }).join("");
+  }
+
+
+  /* ===================================================================
      ANNOUNCEMENT BAR
      =================================================================== */
   function renderAnnouncement() {
@@ -1283,6 +1308,21 @@
       });
     },
 
+    story: function () {
+      const st = readStory();
+      if (!st.heading) throw UserError("Add a heading for your story.");
+      if (!st.paragraphs.length) throw UserError("Write at least one paragraph for your story.");
+
+      saveSite("story", "Update About story", async function () {
+        const changes = [];
+        const file = await getFile("about.html");
+        const updated = replaceRegion(file.text, "story", storyHTML(st), "about.html");
+        if (updated !== file.text) changes.push({ path: "about.html", text: updated });
+        if (changes.length) changes.push(await settingsChange(function (data) { data.story = st; }));
+        return changes;
+      });
+    },
+
     announcement: function () {
       const a = readAnnouncement();
       if (a.enabled && !a.text) throw UserError("Type a message, or switch the announcement bar off.");
@@ -1401,6 +1441,7 @@
     renderVideos();
     renderShopSetup();
     renderPhotos();
+    renderStory();
     renderAnnouncement();
     renderContact();
     Object.keys(dirty).forEach(markClean);

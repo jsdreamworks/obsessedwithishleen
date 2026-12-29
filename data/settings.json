@@ -12,27 +12,27 @@
   ],
   "stats": {
     "_help": "Type numbers exactly as you want them shown, e.g. \"12.4K\" or \"1.2M\". lastUpdated is YEAR-MONTH-DAY.",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-29",
     "platforms": [
       {
         "platform": "Instagram",
         "icon": "instagram",
-        "followers": "8",
-        "views": "3.4K",
+        "followers": "11",
+        "views": "5.0k",
         "viewsLabel": "Monthly views"
       },
       {
         "platform": "TikTok",
         "icon": "tiktok",
-        "followers": "12",
-        "views": "4.6K",
+        "followers": "15",
+        "views": "6.6K",
         "viewsLabel": "Monthly views"
       },
       {
         "platform": "YouTube",
         "icon": "youtube",
-        "followers": "5",
-        "views": "16.3K",
+        "followers": "7",
+        "views": "17.7K",
         "viewsLabel": "Monthly views"
       }
     ]

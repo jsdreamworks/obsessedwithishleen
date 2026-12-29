@@ -235,9 +235,9 @@ All images are in **`assets/images/`**. Each placeholder is a pink or cream box 
 | `about-photo.jpg` | About page | 800 × 1000 px, portrait (4:5) |
 | `video-1.jpg`, `video-2.jpg`, `video-3.jpg` | Home page, "Latest videos" | 540 × 960 px, vertical (9:16) |
 | `planner-preview.jpg` | Planner page | 800 × 1000 px, portrait (4:5) |
-| `og-image.jpg` | The preview picture when your link is shared on social media or in messages | 1200 × 630 px, landscape |
+| `og-image.jpg` | The preview picture when your link is shared on social media or in messages (now your logo) | 1200 × 630 px, landscape. After replacing it, change `?v=2` to `?v=3` in each page's `og:image` and `twitter:image` lines so apps fetch the new one |
 | `product-sample-1.jpg` to `-4.jpg` | Sample products (delete them when you delete the samples) | 600 × 600 px, square |
-| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab icon and phone home-screen icon | Square: 32 × 32 px and 180 × 180 px PNGs |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, and `favicon.ico` (in the main folder) | Browser tab icon and phone home-screen icons (your logo) | Square: 32, 180, 192 and 512 px PNGs |
 | `logo.svg` / `logo.png` | Your logo: "Obsessed with" over "Ishleen". Transparent background, for light backgrounds | SVG stays sharp at any size |
 | `logo-light.svg` / `logo-light.png` | The same logo with light text, for dark backgrounds | |
 | `logo-social.png`, `logo-social-dark.png` | Profile picture for Instagram, TikTok and YouTube (they don't accept SVG) | 1080 × 1080 px |

@@ -238,6 +238,8 @@ All images are in **`assets/images/`**. Each placeholder is a pink or cream box 
 | `og-image.jpg` | The preview picture when your link is shared on social media or in messages | 1200 × 630 px, landscape |
 | `product-sample-1.jpg` to `-4.jpg` | Sample products (delete them when you delete the samples) | 600 × 600 px, square |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab icon and phone home-screen icon | Square: 32 × 32 px and 180 × 180 px PNGs |
+| `logo.svg`, `logo-dark.svg` | Your logo (blush and dark versions), for anything that accepts SVG | Any size: SVG stays sharp |
+| `logo-social.png`, `logo-social-dark.png` | Profile picture for Instagram, TikTok and YouTube (they don't accept SVG) | 1080 × 1080 px |
 
 **Product images:** upload them to `assets/images/products/` (to create the folder, type `products/` before the file name when uploading), use square photos around 600 × 600 px, and put the path in `products.json`, for example `"image": "assets/images/products/rosewood-liner.jpg"`.
 Use your own photos. Amazon's rules don't allow copying product images from its website.

@@ -2,6 +2,96 @@
   "_help": "This file lists the products on the Shop page. Each product sits between { and }. Products are separated by commas. See README.md for step-by-step instructions. category must be one of: lips, makeup, skincare, hair. Set featured to true to show a product first with a 'Favourite' badge. The 4 products below are SAMPLES: delete them once you add your own.",
   "products": [
     {
+      "name": "Lip Sleeping Mask, Berry",
+      "brand": "LANEIGE",
+      "category": "lips",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61u6yajtlJL._SL1500_.jpg",
+      "link": "https://link.amazon/B0iN9Tr2C",
+      "note": "The original classic.",
+      "featured": false
+    },
+    {
+      "name": "PDRN Pink Peptide Serum",
+      "brand": "Medicube",
+      "category": "skincare",
+      "image": "https://ishleenkaur.com/assets/images/portrait.webp",
+      "link": "https://link.amazon/B09PDtYCi",
+      "note": "Glow for dull, tired skin.",
+      "featured": false
+    },
+    {
+      "name": "PDRN Essence 100",
+      "brand": "VT Cosmetics",
+      "category": "skincare",
+      "image": "https://ishleenkaur.com/assets/images/portrait.webp",
+      "link": "https://link.amazon/B0bjfgdlB",
+      "note": "Plant-based PDRN for fine lines + firmness.",
+      "featured": false
+    },
+    {
+      "name": "PDRN Hyaluronic Acid Capsule 100 Serum",
+      "brand": "Anua",
+      "category": "skincare",
+      "image": "https://ishleenkaur.com/assets/images/portrait.webp",
+      "link": "https://link.amazon/B07tLEtJS",
+      "note": "Deep, plump hydration.",
+      "featured": false
+    },
+    {
+      "name": "PDRN Hydrating Capsule Mist",
+      "brand": "Anua",
+      "category": "skincare",
+      "image": "https://ishleenkaur.com/assets/images/portrait.webp",
+      "link": "https://link.amazon/B00P4nWIt",
+      "note": "Glow mist you can use over makeup.",
+      "featured": false
+    },
+    {
+      "name": "Acne Control Cleanser",
+      "brand": "CeraVe",
+      "category": "skincare",
+      "image": "https://ishleenkaur.com/assets/images/portrait.webp",
+      "link": "https://link.amazon/B0bEqc5mf",
+      "note": "2% salicylic acid + oil-absorbing clay.",
+      "featured": false
+    },
+    {
+      "name": "Skin Perfecting 2% BHA Liquid Exfoliant",
+      "brand": "Paula's Choice",
+      "category": "skincare",
+      "image": "https://ishleenkaur.com/assets/images/portrait.webp",
+      "link": "https://link.amazon/B08MsPnPc",
+      "note": "Unclogs pores. T-zone only, 2–3x a week.",
+      "featured": false
+    },
+    {
+      "name": "Niacinamide 10% + Zinc 1%",
+      "brand": "The Ordinary",
+      "category": "skincare",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51Y+eRfHVWL._SL1500_.jpg",
+      "link": "https://link.amazon/B05Zz5Z0I",
+      "note": "Calms redness + controls oil.",
+      "featured": false
+    },
+    {
+      "name": "Hydro Boost Gel Cream",
+      "brand": "Neutrogena",
+      "category": "skincare",
+      "image": "https://ishleenkaur.com/assets/images/portrait.webp",
+      "link": "https://link.amazon/B058ClusU",
+      "note": "Weightless gel moisturizer for normal to oily skin.",
+      "featured": false
+    },
+    {
+      "name": "Acne Pimple Master Patch",
+      "brand": "COSRX",
+      "category": "skincare",
+      "image": "https://ishleenkaur.com/assets/images/portrait.webp",
+      "link": "https://link.amazon/B09spk0Qy",
+      "note": "Hydrocolloid patch, use overnight on spots.",
+      "featured": false
+    },
+    {
       "name": "Double Wear Stay-in-Place Foundation (2N1)",
       "brand": "Estée Lauder",
       "category": "makeup",

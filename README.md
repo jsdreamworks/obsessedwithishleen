@@ -77,6 +77,31 @@ About safety:
 
 If you'd rather edit the file by hand, follow the steps below.
 
+### Add many products at once (CSV import)
+
+On the Site Studio's **Products** tab, tap **Import from CSV**.
+
+1. Tap **Download a CSV template** and open it in Excel, Numbers or Google Sheets.
+2. Keep the first row (the column names) and add one product per row:
+
+   | Column | What to put | Needed? |
+   |---|---|---|
+   | `name` | Product name | Yes |
+   | `brand` | Brand | No, but helps spot duplicates |
+   | `category` | One of your shop categories, e.g. `Lips` or `Skincare` | Yes |
+   | `link` | Your affiliate link | Yes |
+   | `image` | A web address of a photo (or `assets/images/products/…`) | No |
+   | `note` | Your short note (up to 300 characters) | No |
+   | `featured` | `yes` to make it a Favourite | No |
+
+3. Save it as **CSV** (File → Save as / Download → CSV). An Excel `.xlsx` file won't import.
+4. Pick the file. A preview shows every row as **New**, **Duplicate** or **Problem**. Nothing is saved yet.
+5. Tap **Import**. The new products go to the top of your list, in the file's order, as one save.
+
+**Duplicates are skipped automatically:** a row is skipped if it has the same link as a product already in your shop (for Amazon, the same product code even if the links look different), the same brand and product name, or repeats an earlier row in the file. Rows with a missing name, a missing or broken link, or a category your shop doesn't have are skipped too, and the preview says why. Add a new category in **Shop setup** first if you need one.
+
+Short `amzn.to` links can't be matched to full Amazon links, so use the same kind of link each time.
+
 ### What a product looks like
 
 ```json

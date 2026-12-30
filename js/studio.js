@@ -756,6 +756,220 @@
 
 
   /* ===================================================================
+     IMPORT PRODUCTS FROM A CSV FILE
+     A CSV is a spreadsheet saved as plain text (Excel, Numbers and Google
+     Sheets can all save one). Rows are checked and shown first; nothing is
+     saved until "Import" is pressed. Duplicates are skipped.
+     =================================================================== */
+  const CSV_COLUMNS = {
+    name: ["name", "product", "productname", "title"],
+    brand: ["brand", "brandname"],
+    category: ["category", "categories", "type"],
+    link: ["link", "affiliatelink", "url", "productlink", "amazonlink", "affiliateurl"],
+    image: ["image", "imageurl", "imagelink", "photo", "photourl", "picture", "img"],
+    note: ["note", "shortnote", "notes", "description", "why"],
+    featured: ["featured", "favourite", "favorite", "fav"]
+  };
+  const NOTE_MAX = 300;
+  let importRows = [];
+
+  // Reads CSV text into rows of cells. Handles quotes, commas and line breaks
+  // inside quotes, and Excel's semicolon or tab versions.
+  function parseCSV(text) {
+    text = String(text).replace(/^\uFEFF/, "");
+    const firstLine = text.split(/\r?\n/)[0] || "";
+    const count = function (ch) { return firstLine.split(ch).length - 1; };
+    const sep = count("\t") > count(",") && count("\t") > count(";") ? "\t" : (count(";") > count(",") ? ";" : ",");
+    const rows = []; let row = []; let cell = ""; let quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else cell += ch;
+      } else if (ch === '"' && cell === "") quoted = true;
+      else if (ch === sep) { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  // Keys used to spot duplicates
+  function linkKey(link) {
+    try {
+      const url = new URL(link);
+      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+      // Amazon: the same product (ASIN) is a duplicate whatever the rest of the link says
+      const asin = url.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d|exec\/obidos\/asin|o\/asin)\/([A-Z0-9]{10})(?:[/?]|$)/i);
+      if (/(^|\.)amazon\./.test(host) && asin) return "asin:" + asin[1].toUpperCase();
+      const params = [];
+      url.searchParams.forEach(function (v, k) { if (!/^utm_|^ref$|^ref_$/i.test(k)) params.push(k + "=" + v); });
+      return host + url.pathname.replace(/\/+$/, "") + (params.length ? "?" + params.sort().join("&") : "");
+    } catch (e) {
+      return String(link).toLowerCase().trim();
+    }
+  }
+  function nameKey(p) {
+    return (p.brand + " " + p.name).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
+  }
+
+  // Matches a category typed in the CSV to a shop category (by key or label)
+  function matchCategory(value) {
+    const v = String(value || "").trim();
+    if (!v) return "";
+    const fixed = fixProduct({ category: v }).category;
+    const cats = categories();
+    const hit = cats.filter(function (c) {
+      return c.key === fixed || c.label.toLowerCase() === v.toLowerCase() || c.key === slugify(v);
+    })[0];
+    return hit ? hit.key : null;
+  }
+
+  function isTrue(value) {
+    return /^(y|yes|true|1|x|✓|✔|featured|favou?rite)$/i.test(String(value || "").trim());
+  }
+
+  function checkImport(text) {
+    const rows = parseCSV(text).filter(function (r) { return r.some(function (c) { return c.trim() !== ""; }); });
+    if (rows.length < 2) throw UserError("That file has no products in it. The first row should be the column names (name, brand, category, link…), then one product per row.");
+
+    const header = rows[0].map(function (h) { return h.toLowerCase().replace(/[^a-z]/g, ""); });
+    const col = {};
+    Object.keys(CSV_COLUMNS).forEach(function (field) {
+      const i = header.findIndex(function (h) { return CSV_COLUMNS[field].indexOf(h) !== -1; });
+      if (i !== -1) col[field] = i;
+    });
+    if (col.name === undefined || col.link === undefined) {
+      throw UserError('The CSV needs at least a "name" column and a "link" column in its first row. Tap "Download a CSV template" to see the layout.');
+    }
+
+    // Everything already in the shop counts for duplicates
+    const seenLinks = {}; const seenNames = {};
+    products.forEach(function (p) {
+      if (p.link) seenLinks[linkKey(p.link)] = "shop";
+      if (p.name) seenNames[nameKey(p)] = "shop";
+    });
+    const labels = categories().map(function (c) { return c.label; }).join(", ");
+
+    return rows.slice(1).map(function (cells, i) {
+      const get = function (field) { return col[field] === undefined ? "" : String(cells[col[field]] || "").trim(); };
+      const rowNo = i + 2; // row number as the spreadsheet shows it
+      const raw = { name: get("name"), brand: get("brand"), category: get("category"), link: get("link"), image: get("image"), note: get("note"), featured: isTrue(get("featured")) };
+      const p = fixProduct(raw);
+      const result = { row: rowNo, product: p, status: "new", reason: "" };
+      const notes = [];
+
+      if (!p.name) { result.status = "problem"; result.reason = "No product name."; return result; }
+      if (!isWebLink(p.link)) { result.status = "problem"; result.reason = raw.link ? "The link isn't a full web address." : "No link."; return result; }
+      const cat = raw.category ? matchCategory(raw.category) : null;
+      if (cat === null) {
+        result.status = "problem";
+        result.reason = raw.category
+          ? '"' + raw.category + '" isn\'t one of your shop categories (' + labels + "). Fix it in the file, or add it in Shop setup first."
+          : "No category. Use one of: " + labels + ".";
+        return result;
+      }
+      p.category = cat;
+      if (p.image && !isWebLink(p.image) && !/^assets\/images\/[\w./-]+\.(jpe?g|png|webp|gif|avif)$/i.test(p.image)) {
+        notes.push("image address not recognised, so it was left out");
+        p.image = "";
+      }
+      if (p.note.length > NOTE_MAX) { p.note = p.note.slice(0, NOTE_MAX - 1).replace(/\s+\S*$/, "") + "…"; notes.push("note shortened to " + NOTE_MAX + " characters"); }
+
+      const lk = linkKey(p.link); const nk = nameKey(p);
+      const dupe = seenLinks[lk] || seenNames[nk];
+      if (dupe) {
+        result.status = "duplicate";
+        result.reason = dupe === "shop" ? "Already in your shop." : "Repeats row " + dupe + " of this file.";
+        return result;
+      }
+      seenLinks[lk] = rowNo; seenNames[nk] = rowNo;
+      result.reason = notes.length ? "Imported, but " + notes.join(" and ") + "." : "";
+      return result;
+    });
+  }
+
+  function renderImport() {
+    const count = function (s) { return importRows.filter(function (r) { return r.status === s; }).length; };
+    const fresh = count("new"), dupes = count("duplicate"), bad = count("problem");
+    const plural = function (n, one, many) { return n + " " + (n === 1 ? one : many); };
+    $("import-summary").innerHTML =
+      "<strong>" + plural(fresh, "new product", "new products") + "</strong> to import" +
+      (dupes ? " · " + plural(dupes, "duplicate", "duplicates") + " skipped" : "") +
+      (bad ? " · " + plural(bad, "row has", "rows have") + " a problem and will be skipped" : "") + ".";
+    const chip = { new: '<span class="chip chip--ok">New</span>', duplicate: '<span class="chip chip--skip">Duplicate</span>', problem: '<span class="chip chip--warn">Problem</span>' };
+    $("import-list").innerHTML = importRows.map(function (r) {
+      const p = r.product;
+      return "<li>" + chip[r.status] +
+        "<strong>" + escapeHTML(p.name || "(no name)") + (p.brand ? " · " + escapeHTML(p.brand) : "") + "</strong>" +
+        '<p class="field-help">Row ' + r.row + (r.status === "new" ? " · " + escapeHTML(categoryLabel(p.category)) + (p.featured ? " · Favourite" : "") : "") +
+        (r.reason ? " · " + escapeHTML(r.reason) : "") + "</p></li>";
+    }).join("");
+    $("import-confirm").textContent = fresh ? "Import " + plural(fresh, "product", "products") : "Nothing new to import";
+    $("import-confirm").disabled = !fresh;
+    $("import-box").hidden = false;
+  }
+
+  function closeImport() {
+    importRows = [];
+    $("import-box").hidden = true;
+    $("import-file").value = "";
+  }
+
+  $("import-btn").addEventListener("click", function () { $("import-file").click(); });
+
+  $("import-file").addEventListener("change", async function () {
+    const file = this.files && this.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw UserError("That file is too big for a product list. Save it as CSV (not Excel .xlsx) and try again.");
+      if (/\.(xlsx?|numbers|ods)$/i.test(file.name)) throw UserError("That's a spreadsheet file, not a CSV. In your spreadsheet app choose File → Save as / Download → CSV, then import that file.");
+      importRows = checkImport(await file.text());
+      renderImport();
+      $("import-box").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      setStatus("");
+    } catch (error) {
+      closeImport();
+      setStatus(error.isUserError ? error.message : "That file couldn't be read as a CSV.", "error");
+    }
+  });
+
+  $("import-confirm").addEventListener("click", function () {
+    const fresh = importRows.filter(function (r) { return r.status === "new"; }).map(function (r) { return r.product; });
+    if (!fresh.length) return;
+    // Check again against the current list, in case something changed meanwhile
+    const links = {}; const names = {};
+    products.forEach(function (p) { links[linkKey(p.link)] = 1; names[nameKey(p)] = 1; });
+    const toAdd = fresh.filter(function (p) { return !links[linkKey(p.link)] && !names[nameKey(p)]; });
+    products = toAdd.concat(products); // imported products go to the top, in the file's order
+    closeImport();
+    renderProducts();
+    saveProducts("Import " + toAdd.length + (toAdd.length === 1 ? " product" : " products") + " from CSV");
+  });
+  $("import-cancel").addEventListener("click", closeImport);
+
+  // A ready-made CSV with the right columns and one example row
+  $("import-template").addEventListener("click", function () {
+    const cat = categories()[0];
+    const quote = function (v) { return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    const lines = [
+      ["name", "brand", "category", "link", "image", "note", "featured"],
+      ["Velvet Matte Lip Liner", "Example Brand", cat ? cat.label : "Lips", "https://www.amazon.ca/dp/B000000000?tag=ishleenkaur0f-20", "https://example.com/photo.jpg", "My everyday liner, creamy and long-lasting.", "yes"]
+    ];
+    const csv = "\uFEFF" + lines.map(function (l) { return l.map(quote).join(","); }).join("\r\n") + "\r\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "products-template.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+
+  /* ===================================================================
      REUSABLE ROW LISTS (brands, storefronts, categories, videos)
      =================================================================== */
   // Adds ↑ ↓ Remove buttons that work for any list of .edit-row items

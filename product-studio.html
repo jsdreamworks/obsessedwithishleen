@@ -74,6 +74,19 @@
     .chip { padding: 0.1rem 0.6rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-bg); font-weight: 600; text-transform: capitalize; }
     .chip--gold { background: var(--color-gold-text); border-color: var(--color-gold-text); color: #FFF; }
     .chip--warn { background: #FBE3E1; border-color: #D98C86; color: #7A1F18; }
+    .chip--ok { background: #E3F1E4; border-color: #8DB892; color: #1F5A27; }
+    .chip--skip { background: #EFEAE3; border-color: #CFC3B4; color: #5A4E43; }
+
+    /* CSV import */
+    .import-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 1rem; }
+    .link-btn { background: none; border: 0; padding: 0.25rem 0; font: inherit; font-size: 0.9rem; color: var(--color-text); text-decoration: underline; cursor: pointer; }
+    .import-title { font-size: 1.15rem; margin: 0 0 0.35rem; }
+    .import-summary { margin: 0 0 0.75rem; }
+    .import-list { list-style: none; margin: 0 0 1rem; padding: 0; max-height: 360px; overflow-y: auto; border-top: 1px solid rgba(43, 36, 32, 0.12); }
+    .import-list li { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; padding: 0.55rem 0; border-bottom: 1px solid rgba(43, 36, 32, 0.12); font-size: 0.92rem; }
+    .import-list .chip { align-self: start; white-space: nowrap; }
+    .import-list strong { word-break: break-word; }
+    .import-list .field-help { grid-column: 2; margin: 0; }
     .studio-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .studio-actions .btn { flex: 1 1 auto; }
     .icon-btn { min-width: 44px; padding: 0.5rem 0.75rem; }
@@ -242,6 +255,23 @@
             <button id="add-btn" class="btn btn--primary" type="button">+ Add product</button>
             <input id="search" class="input" type="search" placeholder="Search products…" aria-label="Search products">
             <select id="category-filter" class="input" aria-label="Show category"></select>
+          </div>
+
+          <!-- Import many products at once from a CSV file (saved from Excel, Numbers or Google Sheets) -->
+          <div class="import-bar">
+            <button id="import-btn" class="btn btn--outline btn--small" type="button">Import from CSV</button>
+            <input id="import-file" type="file" accept=".csv,text/csv,text/plain" hidden>
+            <button id="import-template" class="link-btn" type="button">Download a CSV template</button>
+          </div>
+
+          <div id="import-box" class="panel" hidden>
+            <h3 class="import-title">Import preview</h3>
+            <p id="import-summary" class="import-summary" role="status" aria-live="polite"></p>
+            <ul id="import-list" class="import-list"></ul>
+            <div class="btn-group btn-group--start">
+              <button id="import-confirm" class="btn btn--primary btn--small" type="button">Import</button>
+              <button id="import-cancel" class="btn btn--outline btn--small" type="button">Cancel</button>
+            </div>
           </div>
 
           <p id="count" class="field-help" style="margin-bottom:0.75rem;"></p>
